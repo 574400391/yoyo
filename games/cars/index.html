@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>超级造车厂 · YoYo</title>
+    <link rel="icon" href="../../assets/planet.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="../../#games" aria-label="返回游戏乐园">‹</a>
+        <h1>超级<span>造车厂</span></h1>
+        <button id="sound" aria-label="音效">🔊</button>
+        <button class="build" id="undo">↶ 撤销</button>
+        <button class="build" id="random">🎲 随机</button>
+        <button class="drive" id="restart">↻ 重试</button>
+        <button class="drive" id="back">🛠 改装</button>
+      </header>
+      <section>
+        <canvas id="scene" aria-label="我的汽车"></canvas>
+        <div id="paints" class="build"></div>
+        <div class="drive" id="hud">
+          <b id="level"></b><progress max="6600" value="0"></progress><b id="score"></b>
+        </div>
+        <aside hidden>
+          <strong>抵达终点！</strong>
+          <p></p>
+          <button id="again">再开一次</button> <button id="edit">回去造车</button>
+        </aside>
+      </section>
+      <div class="build">
+        <nav id="tabs"></nav>
+        <div id="parts"></div>
+        <div class="row">
+          <div class="counter"><button id="minus">−</button><b id="qty"></b><button id="plus">＋</button></div>
+          <button id="go" class="green">开始试车 ▶</button>
+        </div>
+      </div>
+      <div class="drive row" id="pedals">
+        <button id="brake">✋ 刹车</button>
+        <button id="jump">⬆ 跳跃</button>
+        <button id="gas" class="green">⚡ 加速</button>
+      </div>
+    </main>
+    <script src="draw.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

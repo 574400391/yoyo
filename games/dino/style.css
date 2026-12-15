@@ -1,0 +1,207 @@
+:root {
+  --accent: #129f93;
+  --dark: #10665d;
+}
+body {
+  background-color: #effae6;
+}
+.stage {
+  background: #aef5ff url(jungle.webp) center/100% 100%;
+}
+#scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+#name {
+  position: absolute;
+  top: 4%;
+  z-index: 1;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: #ffffffeb;
+  border-radius: 50px;
+  padding: 6px 18px;
+  font-size: clamp(14px, 2vw, 21px);
+  box-shadow: 0 3px #11593039;
+  color: #126052;
+}
+.water {
+  position: absolute;
+  inset: 69% 0 0;
+  background: linear-gradient(#6beeffcc, #006cce);
+  border-top: 6px solid #cff9ff;
+  transform: translateY(105%);
+  transition: transform 0.4s;
+}
+.swim .water {
+  transform: none;
+}
+.water:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 18px 3px, #ffffffa8 90%, transparent) 0 0/115px 31px;
+  animation: waves 2s linear infinite;
+}
+@keyframes waves {
+  to {
+    background-position: 115px 0;
+  }
+}
+.modes {
+  margin-top: 17px;
+}
+.modes button {
+  flex: 0 1 23%;
+  font-size: clamp(15px, 1.6vw, 21px);
+  white-space: nowrap;
+}
+#live {
+  flex-basis: 31%;
+}
+#save {
+  background: #fff6c1;
+  --line: #ffcf67;
+  color: #92500c;
+}
+#tabs button {
+  flex: 1;
+  gap: 6px;
+}
+#choices {
+  margin-top: 16px;
+}
+#choices button,
+#entries button {
+  flex: 0 1 25%;
+  flex-direction: column;
+  padding: 6px;
+  gap: 0;
+}
+#choices button {
+  --accent: #fff3b6;
+  --dark: #ffbf35;
+  color: #18486a;
+}
+#choices [aria-pressed='true'] {
+  border-color: #ffbc25;
+}
+#choices svg {
+  width: 100%;
+  height: clamp(64px, 8vh, 96px);
+}
+#choices.skin button {
+  flex: 1;
+  min-width: 70px;
+  font-size: 15px;
+}
+#choices i {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 -5px #0002,
+    inset 0 4px #fff5;
+  margin: 3px 0 7px;
+}
+#moves button {
+  flex: 1;
+  flex-direction: column;
+}
+#moves span {
+  font-size: 35px;
+}
+p {
+  text-align: center;
+  margin: 15px auto;
+  color: #2c6458;
+}
+dialog {
+  border: none;
+  border-radius: 24px;
+  width: min(800px, 94%);
+  color: inherit;
+}
+dialog::backdrop {
+  background: #14345bb0;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 45%), 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+#entries button {
+  padding: 10px 0;
+  background: #edfffa;
+}
+#entries svg {
+  width: 100%;
+  max-height: 140px;
+}
+@media (max-width: 760px) {
+  #scene svg {
+    width: 128%;
+    margin: 8% -14% 0;
+  }
+  #tabs button,
+  #moves button {
+    flex-direction: column;
+    padding: 5px 1px;
+    gap: 2px;
+    font-size: 14px;
+  }
+  #tabs span,
+  #moves span {
+    font-size: 23px;
+  }
+  #choices button {
+    flex: 1;
+    padding: 4px 0;
+    font-size: 14px;
+  }
+  #choices.skin button {
+    min-width: 21%;
+  }
+  .modes button {
+    flex: 1;
+    padding-inline: 3px;
+  }
+  #name {
+    font-size: 14px;
+    padding: 4px 10px;
+  }
+  #entries button {
+    font-size: 13px;
+  }
+  nav button,
+  nav a {
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 365px) {
+  nav button,
+  nav a {
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+  h1 {
+    font-size: 16px;
+  }
+}
+@media (min-width: 900px) and (min-height: 640px) {
+  main {
+    max-width: clamp(835px, calc(207vh - 720px), 1100px);
+  }
+}

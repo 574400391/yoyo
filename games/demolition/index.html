@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>拆楼大作战 · YoYo</title>
+    <link rel="icon" href="../../assets/planet.svg" />
+    <link rel="stylesheet" href="../play.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="matter.min.js"></script>
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../../#games">‹ 游戏乐园</a>
+        <h1>拆楼大作战</h1>
+        <button id="reset">↶ 恢复</button>
+      </nav>
+      <div class="stage">
+        <canvas width="1920" height="936" aria-label="积木工地，点按或拖动来搭建"></canvas>
+        <div id="tip" role="status"></div>
+      </div>
+      <div class="row modes"><button id="build">🧱 搭积木</button><button id="break">💥 拆楼啦</button></div>
+      <section id="tools" class="panel">
+        <div id="palette" class="row"></div>
+        <div class="row" id="plans"></div>
+      </section>
+      <section id="actions" class="panel row" hidden></section>
+    </main>
+  </body>
+</html>

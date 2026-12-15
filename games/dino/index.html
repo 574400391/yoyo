@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>恐龙拼装实验室 · YoYo</title>
+    <link rel="icon" href="../../assets/planet.svg" />
+    <link rel="stylesheet" href="../play.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="draw.js"></script>
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../../#games">‹ 游戏乐园</a>
+        <h1>恐龙拼装实验室</h1>
+        <button id="book">📖 图鉴</button>
+      </nav>
+      <div class="stage">
+        <div id="name"></div>
+        <div id="scene"></div>
+        <div class="water"></div>
+      </div>
+      <div class="row modes">
+        <button id="random">🎲 随机拼</button><button class="go" id="live">✨ 复活</button
+        ><button id="save">⭐ 存图鉴</button>
+      </div>
+      <section class="panel" id="lab">
+        <div class="row" id="tabs"></div>
+        <div class="row" id="choices"></div>
+      </section>
+      <section class="panel row" id="moves" hidden></section>
+      <p id="notice" role="status"></p>
+    </main>
+    <dialog>
+      <header>
+        <h2>我的恐龙图鉴</h2>
+        <button id="close" aria-label="关闭图鉴">✕</button>
+      </header>
+      <div id="entries"></div>
+      <p>只保存在这个浏览器，点恐龙可以继续拼装。</p>
+    </dialog>
+  </body>
+</html>

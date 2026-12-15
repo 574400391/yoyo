@@ -1,5 +1,40 @@
-// 新游戏只需在这里增加一项，网址填写独立游戏的在线地址。
+// 站内游戏使用相对路径，也可以填写其他游戏项目的完整网址。
 const games = [
+  {
+    title: '超级造车厂',
+    intro: '装上大轮子，开去闯山坡！',
+    cover: 'assets/games/cars.webp',
+    url: 'games/cars/',
+    color: 'blue'
+  },
+  {
+    title: '超级弹珠轨道',
+    intro: '让一百颗弹珠弹出音乐！',
+    cover: 'assets/games/marbles.webp',
+    url: 'games/marbles/',
+    color: 'purple'
+  },
+  {
+    title: '挖掘机大工地',
+    intro: '往下挖，找找恐龙化石！',
+    cover: 'assets/games/dig.webp',
+    url: 'games/dig/',
+    color: 'orange'
+  },
+  {
+    title: '拆楼大作战',
+    intro: '橡皮鸭能撞倒城堡吗？',
+    cover: 'assets/games/demolition.webp',
+    url: 'games/demolition/',
+    color: 'green'
+  },
+  {
+    title: '恐龙拼装实验室',
+    intro: '拼一只会飞的彩虹恐龙！',
+    cover: 'assets/games/dino.webp',
+    url: 'games/dino/',
+    color: 'orange'
+  },
   {
     title: '戴森球',
     intro: '发射太阳帆，收集星星的能量！',

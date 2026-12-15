@@ -1,0 +1,280 @@
+main {
+  width: min(97%, 1280px);
+}
+svg {
+  width: 23px;
+  height: 23px;
+  stroke: currentColor;
+  stroke-width: 3;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.options,
+#garage,
+#controls,
+.panel,
+#stats,
+#stats span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.options button {
+  padding: 7px;
+  min-width: 44px;
+}
+#world {
+  display: block;
+  width: 100%;
+  height: clamp(375px, min(100svh - 225px, 57vw), 740px);
+  background: #91e1ff;
+  touch-action: none;
+  cursor: pointer;
+}
+main {
+  user-select: none;
+  -webkit-user-select: none;
+}
+#stats,
+#hint {
+  position: absolute;
+  pointer-events: none;
+  top: 14px;
+}
+#stats {
+  left: 16px;
+  gap: 6px;
+}
+#stats span,
+#hint {
+  padding: 4px 12px;
+  background: #fffffff2;
+  border-radius: 99px;
+  box-shadow: 0 3px #197ebb40;
+}
+#stats span {
+  gap: 5px;
+  padding-left: 6px;
+}
+#stats canvas {
+  width: 28px;
+  height: 28px;
+}
+#hint {
+  right: 16px;
+  line-height: 28px;
+}
+.panel {
+  margin-top: 12px;
+  gap: 14px;
+  justify-content: space-between;
+}
+#garage {
+  flex: 1;
+}
+#garage button {
+  flex: 1;
+  padding: 3px 6px;
+  white-space: nowrap;
+}
+#garage canvas {
+  width: clamp(52px, 6vw, 78px);
+  height: auto;
+}
+#controls {
+  flex: 0 0 32%;
+  touch-action: none;
+}
+#controls button {
+  touch-action: none;
+  height: 62px;
+  padding: 4px;
+  flex: 1;
+}
+#controls button:not(.go) {
+  background: #2587ee;
+  color: white;
+  border-color: #2587ee;
+  --line: #155db3;
+}
+#controls svg {
+  width: 32px;
+  height: 32px;
+  stroke-width: 4;
+}
+#controls #act {
+  flex: 2;
+  font-size: 22px;
+}
+#controls .holding {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+dialog {
+  background: #fffaf1;
+  border-radius: 24px;
+  border: none;
+  padding: 25px;
+  color: inherit;
+  text-align: center;
+}
+dialog p {
+  font-size: 15px;
+  font-weight: normal;
+  margin: 12px 0 24px;
+}
+dialog::backdrop {
+  background: #07244990;
+}
+@media (max-width: 1060px) {
+  #garage button {
+    flex-direction: column;
+    gap: 0;
+    font-size: 15px;
+  }
+  .panel {
+    padding: 8px 10px 12px;
+  }
+  #controls {
+    flex-basis: 38%;
+  }
+}
+@media (max-width: 760px) {
+  .panel {
+    display: block;
+  }
+  #world {
+    height: clamp(275px, 100svh - 265px, 730px);
+  }
+  #controls,
+  #garage {
+    gap: 6px;
+  }
+  #controls {
+    margin-top: 11px;
+  }
+  #controls button {
+    height: 54px;
+  }
+  #garage button {
+    padding: 3px 0;
+    font-size: 14px;
+  }
+  #garage canvas {
+    width: 60px;
+  }
+  nav a span {
+    display: none;
+  }
+  nav a {
+    min-width: 44px;
+  }
+  .options {
+    gap: 5px;
+  }
+  .options button {
+    min-width: 38px;
+  }
+  #stats,
+  #hint {
+    top: 9px;
+    font-size: 13px;
+  }
+  #stats {
+    left: 7px;
+    gap: 3px;
+  }
+  #stats span {
+    padding: 3px 6px;
+    gap: 3px;
+  }
+  #stats canvas {
+    width: 20px;
+    height: 20px;
+  }
+  #hint {
+    line-height: 18px;
+    right: 6px;
+    padding: 4px 8px;
+  }
+}
+@media (max-width: 380px) {
+  #hint {
+    font-size: 12px;
+  }
+  nav {
+    grid-template-columns: 1fr auto auto;
+  }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  main {
+    width: 99%;
+    padding-bottom: 6px;
+  }
+  nav {
+    padding: 4px 4px 6px;
+  }
+  .stage {
+    margin-right: 114px;
+  }
+  #world {
+    height: calc(100svh - 64px);
+  }
+  .panel {
+    position: absolute;
+    right: 0.5%;
+    top: 46px;
+    width: 110px;
+    margin: 0;
+    display: block;
+    padding: 4px 4px 7px;
+  }
+  #garage {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  #garage button {
+    flex-direction: row;
+    font-size: 12px;
+    padding: 0;
+    gap: 2px;
+    height: calc((100svh - 176px) / 4);
+    min-height: 30px;
+  }
+  #garage canvas {
+    width: 44px;
+    max-height: 42px;
+  }
+  #controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  #controls button {
+    height: 38px;
+    min-height: 32px;
+  }
+  #controls #act {
+    grid-column: 1/-1;
+    font-size: 18px;
+  }
+  .options button {
+    min-height: 32px;
+    padding: 2px;
+  }
+  #stats,
+  #hint {
+    top: 6px;
+    font-size: 12px;
+  }
+  #stats canvas {
+    width: 18px;
+    height: 18px;
+  }
+  #hint {
+    line-height: 18px;
+  }
+}

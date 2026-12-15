@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#dbf6ff" />
+    <title>超级弹珠轨道 · YoYo</title>
+    <link rel="icon" href="../../assets/planet.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="../../#games" aria-label="回游戏乐园"
+        ><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></svg>乐园</a
+      >
+      <h1><i></i>超级弹珠轨道</h1>
+      <button id="music" aria-label="音效" aria-pressed="true">♫</button>
+      <button id="help" aria-label="怎么玩">?</button>
+    </header>
+    <main>
+      <section>
+        <div class="board"><canvas id="play" aria-label="拼装区，拖动零件或轻点转向"></canvas></div>
+        <div class="actions">
+          <button id="one"><i></i>放一个球</button>
+          <button id="many"><span>🌈</span>放一百个球</button>
+          <button id="slow" aria-pressed="false"><span>🐢</span>慢动作</button>
+          <button id="stop" title="收回弹珠" aria-label="收回弹珠">
+            <svg viewBox="0 0 24 24">
+              <rect x="4" y="4" width="16" height="16" rx="4" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
+      </section>
+      <aside>
+        <div class="heading">
+          <h2>零件箱</h2>
+          <b>🏆 <output>0</output></b>
+        </div>
+        <div id="parts"></div>
+        <div class="tools">
+          <button id="erase" aria-pressed="false">橡皮擦</button>
+          <button id="undo">撤销</button>
+          <button id="blank">清空</button>
+          <button id="reset">还原</button>
+        </div>
+        <p id="tip" role="status">拖一拖，点一下还能转向哦！</p>
+      </aside>
+    </main>
+    <dialog>
+      <h2>一起造音乐轨道！</h2>
+      <p>🔴 点「放一个球」试跑，点轨道上的发球器就能连续发球。点 ■ 收回所有球。</p>
+      <p>🧩 把零件拖进拼装区，也可以先点零件再点格子。再点同一个零件按钮就能取消选择。</p>
+      <p>🎵 轻点轨道可以转向，点琴键能换音。两个传送门可以把球送到远处！</p>
+      <p>🏆 用弹簧把球弹过一个空格，接到后面的轨道。看看能送多少个球进奖杯？</p>
+      <form method="dialog"><button>我来试试！</button></form>
+    </dialog>
+  </body>
+</html>

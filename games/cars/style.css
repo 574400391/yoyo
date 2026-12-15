@@ -1,0 +1,335 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #e0f6ff;
+  background-image: radial-gradient(#b6e5f7 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: #143766;
+  font:
+    bold clamp(15px, 2vw, 21px) 'Microsoft YaHei',
+    sans-serif;
+  user-select: none;
+}
+main {
+  width: min(96%, 1100px, 127vh);
+  margin: auto;
+  padding-bottom: 16px;
+}
+header,
+.row,
+nav,
+.counter,
+#paints,
+#hud {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header {
+  padding: 14px 0;
+}
+button,
+a {
+  background: white;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 4px 0 #a7ccdf;
+  padding: 12px 15px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:active,
+a:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+button:disabled {
+  opacity: 0.5;
+}
+h1 {
+  margin: 0 auto 0 0;
+  font-size: clamp(19px, 3.2vw, 37px);
+  font-weight: 1000;
+  color: #1560c6;
+  letter-spacing: 0.03em;
+  text-shadow: 0 3px white;
+  line-height: 1.2;
+}
+h1 span {
+  color: #ff7904;
+}
+a {
+  text-decoration: none;
+  font: bold 36px/42px Arial;
+  padding: 0;
+  width: 44px;
+  text-align: center;
+}
+section {
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;
+  background: #98e1ff;
+  box-shadow: 0 5px #446286;
+}
+#scene {
+  width: 100%;
+  height: clamp(260px, 39vw, 48vh);
+  display: block;
+}
+#paints {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #193762b8;
+  padding: 7px 12px;
+  border-radius: 32px;
+}
+#paints button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 2px solid white;
+  box-shadow: none;
+  color: white;
+  text-shadow: 0 1px 2px #222;
+}
+nav {
+  margin: 20px 0 12px;
+}
+nav button {
+  flex: 1;
+  padding: 13px 0;
+  color: #3d6188;
+}
+nav button[aria-pressed='true'],
+#jump {
+  background: #247bf0;
+  color: white;
+  box-shadow: 0 4px #1652b5;
+}
+#parts {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(var(--cols), 1fr);
+}
+#parts button {
+  padding: 5px 0 10px;
+  font-size: 0.9em;
+  border: 3px solid white;
+}
+#parts canvas {
+  width: 100%;
+  display: block;
+  height: clamp(56px, 9vw, 11vh);
+}
+#parts button[aria-pressed='true'] {
+  border-color: #ffa40e;
+  box-shadow: 0 4px #ea921b;
+  background: #fff5c8;
+}
+.row {
+  justify-content: space-between;
+  margin: 20px 0 0;
+}
+.counter {
+  background: #c4eafc;
+  padding: 5px 5px 9px;
+  border-radius: 20px;
+}
+.counter b {
+  min-width: 5em;
+  text-align: center;
+  font-size: 0.9em;
+}
+.green,
+#again {
+  background: #17b568;
+  color: white;
+  box-shadow: 0 5px #048448;
+  text-shadow: 0 2px #098550;
+  font-size: 1.25em;
+  padding: 17px 8%;
+}
+#hud {
+  position: absolute;
+  top: 10px;
+  left: 3%;
+  width: 94%;
+  color: #123974;
+}
+progress {
+  width: 0;
+  flex: 1;
+  accent-color: #11b961;
+}
+#pedals button {
+  padding: 20px 0;
+  flex: 1;
+  font-size: 1.2em;
+  touch-action: none;
+}
+#brake {
+  background: #ff5d43;
+  box-shadow: 0 5px #ce4325;
+  color: white;
+}
+aside {
+  position: absolute;
+  left: 50%;
+  top: 51%;
+  transform: translate(-50%, -50%);
+  background: #fffbe9f2;
+  border: 4px solid #fff;
+  border-radius: 24px;
+  padding: 20px;
+  width: min(92%, 420px);
+  text-align: center;
+  box-shadow: 0 6px 20px #1234;
+}
+aside strong {
+  font-size: 1.7em;
+  color: #1461c1;
+}
+aside button {
+  padding: 14px;
+}
+#again {
+  font-size: 1em;
+  padding: 14px;
+}
+body:not(.testing) .drive,
+.testing .build {
+  display: none !important;
+}
+.testing #scene {
+  height: clamp(260px, 50vw, 68vh);
+}
+@media (max-width: 700px) {
+  header,
+  .row,
+  nav,
+  .counter,
+  #paints {
+    gap: 5px;
+  }
+  header {
+    padding: 10px 0 14px;
+  }
+  button,
+  a {
+    padding: 12px 7px;
+    border-radius: 12px;
+    font-size: 14px;
+  }
+  a {
+    padding: 0;
+    width: 34px;
+    font-size: 28px;
+    line-height: 37px;
+  }
+  #scene {
+    height: clamp(245px, 37vh, 340px);
+  }
+  #parts {
+    gap: 8px;
+    grid-template-columns: repeat(var(--small), 1fr);
+  }
+  #parts canvas {
+    height: clamp(42px, 12vw, 64px);
+  }
+  #parts button {
+    padding: 2px 0 6px;
+  }
+  nav button {
+    font-size: 15px;
+  }
+  .green {
+    padding: 15px 6%;
+  }
+  #paints button {
+    width: 30px;
+    height: 30px;
+  }
+  .testing #scene {
+    height: 54vh;
+  }
+}
+@media (max-height: 560px) and (min-width: 600px) {
+  main {
+    width: 96%;
+  }
+  header {
+    padding: 6px 0 10px;
+  }
+  header button,
+  nav button {
+    padding: 9px;
+  }
+  #scene {
+    height: 53vh;
+  }
+  .testing #scene {
+    height: 60vh;
+  }
+  nav {
+    margin: 12px 0;
+  }
+  #pedals button {
+    padding: 12px 0;
+  }
+}
+@media (max-width: 360px) {
+  h1 {
+    font-size: 16px;
+  }
+  button {
+    font-size: 13px;
+  }
+  #sound {
+    padding: 10px 4px;
+  }
+}
+@media (max-width: 700px) {
+  #plus,
+  #minus {
+    width: 42px;
+    height: 42px;
+  }
+  nav button {
+    padding: 14px 0;
+  }
+  .testing #scene {
+    max-height: 112vw;
+  }
+  #parts canvas {
+    height: clamp(44px, 15vw, 72px);
+  }
+  #parts button {
+    padding: 4px 0 9px;
+  }
+}
+@media (max-width: 700px) and (max-height: 680px) {
+  #parts canvas {
+    height: 44px;
+  }
+  #parts button {
+    padding: 3px 0 6px;
+  }
+  .row {
+    margin-top: 14px;
+  }
+  #scene {
+    height: 230px;
+  }
+  #paints {
+    bottom: 6px;
+  }
+}

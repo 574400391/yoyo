@@ -1,0 +1,112 @@
+.stage {
+  background: #99e2ff url(skyline.webp) center / 100% 100%;
+}
+canvas {
+  display: block;
+  touch-action: none;
+  width: 100%;
+  cursor: crosshair;
+}
+#tip {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 2%;
+  background: #ffffffe8;
+  padding: 5px 14px;
+  font-size: clamp(12px, 1.6vw, 17px);
+  border-radius: 30px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 2px 0 #4177ad38;
+}
+.modes {
+  margin-top: 17px;
+}
+.modes button {
+  width: 34%;
+  font-size: clamp(16px, 2.3vw, 24px);
+}
+#break {
+  --accent: #f06926;
+  --dark: #b53c18;
+}
+#break[aria-pressed='false'] {
+  color: #bd4612;
+  background: #fff3c9;
+  --line: #ffd480;
+}
+#palette button[data-color] {
+  background: var(--color);
+  border: 3px solid white;
+  box-shadow:
+    inset 0 -6px 0 #0002,
+    0 2px 4px #2223;
+  width: 55px;
+  min-height: 45px;
+  color: white;
+  font-size: 20px;
+  text-shadow: 0 1px 4px #0007;
+}
+#palette [aria-pressed='true'][data-color] {
+  outline: 3px solid #1a416f;
+}
+#plans {
+  margin-top: 16px;
+}
+#actions button,
+#plans button {
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  white-space: nowrap;
+  padding: 6px;
+}
+#actions span,
+#plans span {
+  font-size: 31px;
+  line-height: 1.35;
+}
+#actions button {
+  --accent: #ef7428;
+  --dark: #be441d;
+}
+button:disabled {
+  opacity: 0.5;
+}
+@media (max-width: 760px) {
+  #palette button[data-color] {
+    width: 12%;
+    min-height: 39px;
+  }
+  #plans button,
+  #actions button {
+    min-width: 22%;
+    flex: 0 0 22%;
+    font-size: 14px;
+  }
+  #actions span,
+  #plans span {
+    font-size: 27px;
+  }
+  .modes button {
+    width: 45%;
+  }
+}
+@media (max-width: 620px) and (orientation: portrait) {
+  canvas {
+    height: clamp(210px, 61vw, 370px);
+  }
+  #tip {
+    padding: 3px 8px;
+  }
+  #plans button {
+    min-width: 29%;
+  }
+}
+
+@media (min-width: 900px) and (min-height: 640px) {
+  main {
+    max-width: clamp(835px, calc(200vh - 720px), 1100px);
+  }
+}
