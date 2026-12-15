@@ -1,0 +1,18 @@
+# Keep original photos out of source control
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[hH][eE][iI][cC]
+*.[hH][eE][iI][fF]
+*.dng
+*.mov
+*.mp4
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+.local/
+private/
+*.[pP][nN][gG]
+*.[aA][vV][iI][fF]
+*.[tT][iI][fF]*
+*.[rR][aA][wW]

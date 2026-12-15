@@ -1,0 +1,249 @@
+@font-face {
+  font-family: Fredoka;
+  src: url("assets/fonts/fredoka.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Rounded;
+  src: url("assets/fonts/rounded.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+* { box-sizing: border-box }
+:root {
+  --ink: #183765;
+  --paper: #fffdf5;
+  --blue: #177bea;
+  --orange: #ff8026;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  scroll-behavior: smooth;
+}
+body, h1, h2, h3, p { margin: 0 }
+a { color: inherit; text-decoration: none }
+button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer }
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+:focus-visible { outline: 4px solid #2256bc; outline-offset: 4px }
+img { display: block; width: 100% }
+svg {
+  width: 1.25em;
+  height: 1.25em;
+  stroke: currentColor;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  flex: none;
+}
+.symbols { position: absolute; width: 0; height: 0 }
+.wrap { width: min(86%, 1190px); margin: 0 auto }
+header, .intro, h2, h3, .photo, footer { font-family: Fredoka, Rounded, "Microsoft YaHei", sans-serif; font-weight: 800 }
+.bar, nav, .bar a, .music, .actions, .actions a, h2, .game-info, footer a, .controls, dialog button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+header { position: relative; z-index: 1; background: white; box-shadow: 0 3px 8px #1674c014 }
+.bar { height: clamp(74px, 6vw, 90px); justify-content: space-between }
+.brand { font-size: clamp(26px, 2.35vw, 36px); letter-spacing: -.04em; color: var(--blue) }
+.brand img { width: 1.82em; height: auto; margin-right: .22em }
+.brand span { color: var(--orange); margin-left: .14em }
+nav { gap: clamp(16px, 2.35vw, 44px); font-size: clamp(17px, 1.35vw, 21px) }
+nav a { gap: .42em; padding: .58em .8em; border-radius: 50px }
+nav a[aria-current], nav a:hover { color: var(--blue); background: #e7f5ff }
+nav a:nth-child(2) svg { color: #8e65ef; width: 1.48em }
+nav a:nth-child(3) svg { color: #ff923b }
+.music {
+  font-size: 16px;
+  gap: .38em;
+  padding: .6em 1em;
+  background: #fff8dc;
+  border: 2px solid #ffe098;
+  border-radius: 40px;
+  color: #985008;
+}
+.music svg { color: #ff9522 }
+.music i { width: 1.75em; height: 1em; border-radius: 1em; padding: .14em; background: #a5b3c4 }
+.music i::before { content: ""; display: block; background: white; width: .72em; height: .72em; border-radius: 50%; transition: transform .2s }
+.music[aria-pressed=true] i { background: #2fba8a }
+.music[aria-pressed=true] i::before { transform: translateX(.75em) }
+
+.hero { position: relative; overflow: hidden; background: #4bb9f8 }
+.sky { position: absolute; inset: 0; background: url("assets/sky.webp") center bottom / 100% 100% no-repeat }
+.hero .wrap { height: 34vw; min-height: 360px; display: flex; align-items: center }
+.intro { position: relative; text-align: center; margin-left: 3%; font-size: max(16px, 1.46vw); padding-bottom: 1.2em }
+h1 { display: inline-block; position: relative; font-size: 5.55em; line-height: 1; transform: rotate(-4deg); filter: drop-shadow(0 .065em 0 #1b6fc3) drop-shadow(0 5px 3px #296bbc45) }
+h1 span { display: block; paint-order: stroke fill; -webkit-text-stroke: .14em white; color: #1667d1 }
+.name { font-size: 1.17em; line-height: .94; letter-spacing: -.055em; padding-right: .08em }
+.name b { display: inline-block; paint-order: stroke fill; transform: rotate(-6deg) }
+.name b:nth-child(2) { color: #ff7826; transform: rotate(7deg) translateY(-.04em) }
+.name b:nth-child(3) { color: #27bc92; transform: rotate(4deg) }
+.name b:nth-child(4) { color: #ff575a; transform: rotate(-7deg) }
+.name b:nth-child(even) { -webkit-text-stroke-width: .17em }
+.name small { font-size: .55em; margin-left: .22em; paint-order: stroke fill; color: var(--ink) }
+.world { font-size: .93em; letter-spacing: .015em; margin-top: .09em }
+.spark { position: absolute; width: .44em; height: .44em; animation: blink 3s infinite ease-in-out }
+.one { left: -.35em; top: .24em }
+.two { right: -.16em; top: .08em; animation-delay: -1.6s; width: .33em }
+@keyframes blink { 50% { transform: scale(.75) rotate(18deg) } }
+.intro p { margin: 1.32em 0 .95em; letter-spacing: .055em; color: #124479 }
+.actions { gap: .92em }
+.actions a {
+  gap: .45em;
+  min-height: 2.85em;
+  padding: .55em 1.3em;
+  border-radius: 2em;
+  color: #743802;
+  background: linear-gradient(#ffdf50,#ffbf27);
+  box-shadow: 0 .23em #f08a19, 0 .44em .6em #2685ad42;
+  border: .13em solid white;
+}
+.actions a + a { background: white; box-shadow: 0 .23em #8dd0f3, 0 .44em .6em #2685ad42; color: #126dd0 }
+.actions a:first-child svg { width: 1.5em }
+.clouds { position: absolute; left: 0; bottom: -1px; width: 100%; height: 3.7vw; color: var(--paper); stroke: none; pointer-events: none }
+
+.section { padding: clamp(24px, 2.1vw, 40px) 0 10px }
+h2 { gap: .36em; font-size: clamp(30px, 2.5vw, 42px); letter-spacing: .03em; line-height: 1.3; margin-bottom: .7em }
+.emblem { color: var(--blue); width: 1.4em; transform: rotate(-12deg) }
+.rays { width: .74em; height: .85em; margin: 0 .12em }
+.rays:last-child, .next svg { transform: scaleX(-1) }
+.game-list, .album-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.9vw, 30px) }
+.game, .photo { background: white; border-radius: 26px; padding: 8px; box-shadow: 0 4px 0 #e6e5db, 0 7px 20px #633d1612 }
+.game { display: flex; flex-direction: column }
+.purple { --accent: #8a59ef; --shadow: #6945c6 }
+.blue { --accent: #269bff; --shadow: #1774ce }
+.green { --accent: #28c489; --shadow: #0c996d }
+.game img { aspect-ratio: 2; object-fit: cover; border-radius: 19px }
+.game-info { padding: 15px 12px 13px; gap: 5px; justify-content: space-between; flex: 1 }
+h3 { font-size: clamp(22px, 1.8vw, 28px); line-height: 1.25 }
+.game p { color: #5a6c84; font-size: clamp(14px, 1.08vw, 17px); margin-top: 6px; line-height: 1.5 }
+.play {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: clamp(44px, 3.6vw, 56px);
+  aspect-ratio: 1;
+  background: var(--accent, var(--blue));
+  box-shadow: 0 4px var(--shadow, #1774ce);
+  color: white;
+  flex: none;
+}
+.play svg { width: 52%; height: 52%; margin-left: 6% }
+#album { padding-top: clamp(44px, 4vw, 70px); padding-bottom: 60px }
+#album .emblem { color: #ff913a; width: 1.2em }
+.album-list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5vw }
+.photo { position: relative; border-radius: 17px; font-size: clamp(16px, 1.3vw, 20px); padding-bottom: .78em }
+.photo img { aspect-ratio: 1; object-fit: cover; border-radius: 11px; margin-bottom: .7em }
+.photo:nth-child(odd) { transform: rotate(-2deg) }
+.photo:nth-child(even) { transform: rotate(2deg) }
+.photo::before {
+  content: "";
+  position: absolute;
+  width: 34%;
+  height: 1.06em;
+  top: -.45em;
+  left: 33%;
+  background: #ffdc6cda;
+  transform: rotate(-5deg);
+}
+.photo:nth-child(even)::before { background: #91d8ffdb; transform: rotate(5deg) }
+#album h2 { margin-bottom: 1.06em }
+footer { padding: 26px 0; background: #e5f6ff; color: #1d68b9; font-size: 20px }
+footer a { width: fit-content; margin: auto; gap: 8px }
+footer img { width: 40px }
+footer span { font-size: 15px; margin-left: 12px }
+a, .photo, .music, dialog button { transition: transform .2s, box-shadow .2s }
+@media (hover: hover) {
+  .game:hover, .photo:hover { transform: translateY(-6px); box-shadow: 0 5px 0 #e6e5db, 0 14px 28px #633d1621 }
+  .actions a:hover, .music:hover, dialog button:hover { transform: translateY(-3px) }
+}
+.actions a:active, .game:active, .photo:active, dialog button:active { transform: scale(.97) }
+body:has(dialog[open]) { overflow: hidden }
+dialog {
+  width: min(94vw, 610px, calc(75dvh + 40px));
+  max-width: 96vw;
+  max-height: 95dvh;
+  padding: 10px 10px 20px;
+  border: none;
+  border-radius: 26px;
+  text-align: center;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 15px 60px #061f5066;
+}
+dialog::backdrop { background: #0e2549bf; backdrop-filter: blur(6px) }
+dialog button { width: 46px; height: 46px; border-radius: 50%; background: #e0f2ff; color: #1669c7 }
+dialog .close { position: absolute; right: 20px; top: 20px; color: var(--ink); background: white; box-shadow: 0 3px 12px #11295433 }
+.picture { aspect-ratio: 1; object-fit: contain; border-radius: 17px; touch-action: pan-y pinch-zoom }
+.controls { justify-content: space-between; margin: 16px 6px 8px }
+.count { display: block; font: 700 16px Fredoka, sans-serif; color: #516787; margin-top: 4px }
+#caption { font-size: 16px; line-height: 1.6; padding: 0 5% }
+
+@media (min-width: 1101px) {
+  .hero .wrap { width: 86%; max-width: none }
+}
+@media (max-width: 1100px) {
+  .wrap { width: 92% }
+  .intro { margin-left: 3% }
+  .game-info { padding: 12px 6px }
+  .game p { font-size: 13px }
+  nav { gap: 6px }
+}
+@media (max-width: 940px) {
+  .intro { margin-left: 1% }
+  h1 { font-size: min(9.2vw, 4.8em) }
+  .actions a { padding-inline: 1em }
+  .hero .wrap { min-height: 320px }
+  .sky { background-size: cover; background-position: 51% bottom }
+  .game-list { gap: 12px }
+  .game-info { align-items: start; position: relative }
+  .play { position: absolute; right: 6px; top: 7px; width: 34px }
+  .game p { margin-top: 12px }
+  .game { padding: 6px }
+  .album-list { grid-template-columns: repeat(3, 1fr); gap: 28px 18px }
+  .music { padding: 10px }
+  .music span { display: none }
+}
+@media (max-width: 740px) {
+  .bar { height: auto; padding: 9px 0 7px; flex-wrap: wrap; gap: 6px }
+  .brand { font-size: 24px }
+  .music { font-size: 14px; padding: 6px 10px }
+  .music span { display: inline }
+  nav { order: 3; width: 100%; font-size: clamp(14px, 4vw, 17px); justify-content: space-around; gap: 0 }
+  nav a { padding: .46em .58em; gap: .3em }
+  .hero { background: linear-gradient(155deg, #79d7ff, #43b6f9 58%); padding: 20px 0 calc(min(58vw, 330px) + 16px) }
+  .hero .wrap { justify-content: center; height: auto; min-height: 0 }
+  .sky {
+    top: auto;
+    height: min(58vw, 330px);
+    background-position: 99% bottom;
+    mask-image: linear-gradient(transparent, black 3%);
+  }
+  .intro { margin: 0; padding: 0; font-size: clamp(14px,4.1vw,18px) }
+  h1 { font-size: 4.1em }
+  .intro p { margin: 1.05em 0 .68em }
+  .actions { gap: .7em }
+  .actions a { min-height: 44px; padding-inline: 1.15em }
+  .clouds { height: 6vw }
+  .section { width: min(90%, 480px) }
+  .game-list { grid-template-columns: 1fr; gap: 23px }
+  .game { padding: 7px }
+  .game-info { align-items: center; padding: 12px 10px }
+  .game p { margin-top: 4px; font-size: 14px }
+  .play { position: static; width: 46px }
+  .album-list { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px 14px }
+  .photo { padding: 6px 6px 12px }
+  .photo:last-child:nth-child(odd) { grid-column: 1/-1; width: calc(50% - 7px); justify-self: center }
+}
+@media (max-width: 360px) {
+  .actions a { padding-inline: .75em }
+  .game p { font-size: 13px }
+  .brand { font-size: 21px }
+  .music span { display: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  *, *::before { transition: none !important; animation: none !important }
+}
+
