@@ -1,0 +1,351 @@
+@font-face {
+  font-family: Round;
+  src: url(../../assets/fonts/rounded.woff2);
+  font-weight: 800;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  margin: 0;
+  background: #83d5ff;
+  font:
+    800 clamp(15px, 2.1vw, 22px) Round,
+    'Microsoft YaHei',
+    sans-serif;
+  color: #1a4777;
+  overflow: hidden;
+}
+main,
+#turn {
+  position: fixed;
+  inset: 0;
+  background: #72d5ff url(sky.webp) 50% 50% / cover;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+button,
+a,
+#level,
+#stars,
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fffffff0;
+  box-shadow:
+    0 4px 0 #20578d50,
+    0 5px 15px #4174c226;
+  border-radius: 50px;
+  color: inherit;
+  border: 0;
+  font: inherit;
+}
+button,
+a {
+  cursor: pointer;
+  text-decoration: none;
+}
+button:active,
+a:active,
+.pressed {
+  transform: translateY(3px);
+  filter: brightness(0.9);
+}
+svg {
+  width: 1.15em;
+  height: 1.15em;
+  stroke: currentColor;
+  stroke-width: 3;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  overflow: visible;
+}
+header {
+  --size: clamp(40px, 6.6vw, 55px);
+  position: absolute;
+  left: max(2.5%, env(safe-area-inset-left));
+  right: max(2.5%, env(safe-area-inset-right));
+  top: max(4%, env(safe-area-inset-top));
+  display: flex;
+  align-items: center;
+  gap: clamp(7px, 1.1vw, 16px);
+}
+header > * {
+  height: var(--size);
+  padding-inline: 0.72em;
+  gap: 0.36em;
+}
+header button,
+header a {
+  width: var(--size);
+  padding: 0;
+}
+#level {
+  padding-left: 0.32em;
+}
+#level b {
+  width: calc(var(--size) - 12px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: #1685e7;
+  color: white;
+  border-radius: 50%;
+}
+#meter {
+  position: relative;
+  flex: 1;
+  margin: auto;
+  max-width: 30%;
+  height: 14px;
+  background: #2370ae75;
+  border: 3px solid white;
+  border-radius: 18px;
+  padding: 0;
+  box-shadow: 0 3px #14568038;
+}
+#meter i {
+  background: #ffdc38;
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 30px;
+}
+#meter span {
+  position: absolute;
+  right: -0.5em;
+  top: -0.8em;
+}
+#stars svg {
+  fill: #ffdf39;
+  stroke: #f89d13;
+  stroke-width: 2.3;
+  width: 1.45em;
+  height: 1.45em;
+}
+small {
+  color: #6581a1;
+  font-size: 0.8em;
+}
+#toast,
+#keys {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: white;
+  border-radius: 40px;
+  text-shadow: 0 1px #17355166;
+  pointer-events: none;
+  background: #143d72ba;
+  padding: 0.5em 1em;
+}
+#toast {
+  top: 18%;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+#keys {
+  bottom: 4%;
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+  font-size: clamp(14px, 1.28vw, 19px);
+}
+kbd {
+  border-radius: 8px;
+  padding: 0.16em 0.5em;
+  text-shadow: none;
+  box-shadow: 0 3px #99c3e3;
+  color: #25497d;
+}
+kbd:nth-child(n + 3) {
+  margin-left: 0.7em;
+}
+#buttons,
+#zone,
+#turn,
+.touch #keys {
+  display: none;
+}
+.touch #buttons {
+  position: absolute;
+  display: flex;
+  gap: 2vw;
+  align-items: flex-end;
+  right: max(3%, env(safe-area-inset-right));
+  bottom: max(7%, env(safe-area-inset-bottom));
+}
+#buttons button {
+  width: clamp(64px, 9vw, 108px);
+  aspect-ratio: 1;
+  border: 4px solid white;
+  background: linear-gradient(#58e797, #09af75);
+  box-shadow:
+    0 5px #067458,
+    0 7px 20px #184a8860;
+  color: white;
+  text-shadow: 0 2px #14275066;
+  flex-direction: column;
+  gap: 0.18em;
+}
+#buttons #dash {
+  background: linear-gradient(#ffcd4e, #ff781b);
+  box-shadow:
+    0 5px #c75615,
+    0 7px 20px #184a8860;
+  margin-bottom: 1.5vh;
+  width: clamp(60px, 8vw, 94px);
+}
+#buttons svg {
+  width: 1.8em;
+  height: 1.45em;
+  stroke-width: 4.5;
+}
+#buttons .cool {
+  filter: saturate(0.2);
+  opacity: 0.65;
+}
+.touch #zone {
+  display: block;
+  position: absolute;
+  inset: 20% 48% 0 0;
+}
+#stick {
+  display: grid;
+  place-items: center;
+  width: clamp(90px, 13vw, 148px);
+  aspect-ratio: 1;
+  position: absolute;
+  left: max(24%, 82px);
+  top: 70%;
+  transform: translate(-50%, -50%);
+  border: 3px solid white;
+  background: #174c8373;
+  border-radius: 50%;
+  box-shadow: 0 4px #1b487848;
+}
+#stick:before,
+#stick:after {
+  position: absolute;
+  font: bold 1.5em Arial;
+  color: white;
+}
+#stick:before {
+  content: '‹';
+  left: 7%;
+}
+#stick:after {
+  content: '›';
+  right: 7%;
+}
+#stick i {
+  width: 49%;
+  aspect-ratio: 1;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(#81ddff, #2581f0);
+  box-shadow: 0 4px #195bb3;
+}
+#modal,
+#turn {
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  text-align: center;
+}
+#modal {
+  display: grid;
+  background: #102e5870;
+  backdrop-filter: blur(4px);
+}
+[hidden] {
+  display: none !important;
+}
+article {
+  background: #fffcec;
+  border: 5px solid white;
+  border-radius: 32px;
+  padding: 1em 1.3em;
+  box-shadow: 0 7px #9fc8ee;
+  width: min(90%, 410px);
+  font-size: clamp(14px, 4vh, 20px);
+}
+#badge {
+  font-size: 2em;
+}
+h1,
+h2,
+p {
+  margin: 0.32em auto;
+}
+p {
+  font-size: 0.95em;
+  margin-bottom: 1em;
+}
+article button,
+#turn button {
+  padding: 0.6em 1em;
+  background: #1686f1;
+  color: white;
+  box-shadow: 0 4px #075ea8;
+  margin: 0.2em;
+}
+article #resume,
+#turn button {
+  background: #10b57c;
+  box-shadow: 0 4px #087450;
+}
+article a,
+#turn a {
+  display: block;
+  background: none;
+  box-shadow: none;
+  margin-top: 1em;
+  font-size: 0.85em;
+}
+@media (orientation: portrait) {
+  body.touch:not(.turned) #turn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  #turn div {
+    font-size: 4em;
+    transform: rotate(-90deg);
+  }
+  .turned #game {
+    width: 100dvh;
+    height: 100dvw;
+    transform-origin: top left;
+    transform: translateX(100dvw) rotate(90deg);
+    font-size: clamp(14px, 2.1vh, 22px);
+  }
+  .turned #buttons {
+    gap: 3vh;
+  }
+}
+@media (max-height: 480px) {
+  header {
+    --size: 40px;
+  }
+  #meter {
+    max-width: 22%;
+  }
+}
+@media (max-height: 340px) {
+  #badge {
+    display: none;
+  }
+}

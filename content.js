@@ -1,6 +1,13 @@
 // 站内游戏使用相对路径，也可以填写其他游戏项目的完整网址。
 const games = [
   {
+    title: '飞兔大冒险',
+    intro: '跳过风铃浮岛，点亮灯塔！',
+    cover: 'assets/games/jump.webp',
+    url: 'games/jump/',
+    color: 'green'
+  },
+  {
     title: '超级造车厂',
     intro: '装上大轮子，开去闯山坡！',
     cover: 'assets/games/cars.webp',

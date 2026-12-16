@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#53c4ff" />
+    <title>飞兔大冒险 · 风铃浮岛</title>
+    <link rel="icon" href="../../assets/planet.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preload" as="image" href="sky.webp" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <main id="game">
+      <canvas aria-label="飞兔大冒险，向右跳过浮岛，点亮灯塔"></canvas>
+      <header>
+        <a href="../../#games" aria-label="回游戏乐园"
+          ><svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7M7 12h14" /></svg
+        ></a>
+        <div id="level"><b>01</b>风铃浮岛</div>
+        <div id="meter"><i></i><span>🚩</span></div>
+        <div id="stars">
+          <svg viewBox="0 0 32 32"><path d="M16 2L21 11 31 13 23 20 25 30 16 25 7 30 9 20 1 13 11 11Z" /></svg
+          ><strong>0</strong><small></small>
+        </div>
+        <button id="sound" aria-label="音效" aria-pressed="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9h4l6-5v16l-6-5H3Z" fill="currentColor" />
+            <path id="waves" d="M17 8q4 4 0 8M20 5q6 7 0 14" />
+          </svg>
+        </button>
+        <button id="pause" aria-label="暂停">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="5" /></svg>
+        </button>
+      </header>
+      <div id="toast" role="status"></div>
+      <div id="keys"><kbd>←</kbd><kbd>→</kbd> 移动 <kbd>空格</kbd> 跳跃 <kbd>Shift</kbd> 冲刺</div>
+      <div id="zone">
+        <div id="stick"><i></i></div>
+      </div>
+      <div id="buttons">
+        <button id="dash">
+          <svg viewBox="0 0 32 24"><path d="M6 4l8 8-8 8M18 4l8 8-8 8" /></svg>冲刺</button
+        ><button id="jump">
+          <svg viewBox="0 0 32 24"><path d="M6 13L16 3l10 10M16 3v19" /></svg>跳跃
+        </button>
+      </div>
+      <section id="modal" hidden>
+        <article>
+          <div id="badge">🚩</div>
+          <h1></h1>
+          <p></p>
+          <button id="resume">继续冒险</button><button id="restart">重新开始</button>
+          <a href="../../#games">回游戏乐园</a>
+        </article>
+      </section>
+    </main>
+    <div id="turn">
+      <div>📱</div>
+      <h2>把手机横过来玩</h2>
+      <p>左手滑动，右手跳跃和冲刺</p>
+      <button id="turnNow">横屏开始</button><a href="../../#games">回游戏乐园</a>
+    </div>
+  </body>
+</html>
