@@ -5,6 +5,7 @@
   const land = atlas.querySelector('.land')
   const mode = atlas.querySelector('.map-mode')
   const reset = atlas.querySelector('.map-reset')
+  const full = atlas.querySelector('.map-full')
   const [plus, minus] = atlas.querySelectorAll('.map-tools button')
   const level = atlas.querySelector('.map-level')
   const tip = atlas.querySelector('.map-tip')
@@ -25,7 +26,36 @@
   let zoom = 1
   let center = home
   let selected = -1
+  let expanded = false
   let frame = 0
+  // Keep the same projection for the SVG, HTML labels and gestures at any aspect ratio.
+  function scaleUnit(width, height) {
+    return Math.min(width / 800, height / 560)
+  }
+  function expandMap(active) {
+    expanded = active
+    const slot = board.parentElement
+    slot.style.height = active ? board.offsetHeight + 'px' : ''
+    board.classList.toggle('expanded', active)
+    document.documentElement.classList.toggle('map-open', active)
+    for (const sibling of document.querySelectorAll('header,main > :not(#travel),#travel-title,footer')) {
+      sibling.inert = active
+    }
+    tip.hidden = true
+    setFullButton(full, active, '地图全屏')
+    full.focus({ preventScroll: true })
+    if (!active) board.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+    redraw()
+  }
+  full.onclick = () => expandMap(!expanded)
+  document.addEventListener('keydown', event => {
+    if (expanded && event.key === 'Escape') {
+      event.preventDefault()
+      event.stopPropagation()
+      expandMap(false)
+    }
+  }, true)
+  window.addEventListener('hashchange', () => { if (expanded) expandMap(false) })
   function redraw() {
     if (!frame) frame = requestAnimationFrame(render)
   }
@@ -70,8 +100,9 @@
     card.onpointerenter = event => {
       if (event.pointerType !== 'mouse') return
       const box = atlas.getBoundingClientRect()
-      const x = .5 + (place.point[0] - center[0]) * zoom / 800
-      const y = .5 + (place.point[1] - center[1]) * zoom / 560
+      const unit = scaleUnit(box.width, box.height) * zoom
+      const x = .5 + (place.point[0] - center[0]) * unit / box.width
+      const y = .5 + (place.point[1] - center[1]) * unit / box.height
       if (x > 0 && x < 1 && y > 0 && y < 1) {
         preview(marker, box.left + x * box.width, box.top + y * box.height)
       }
@@ -127,11 +158,15 @@
     frame = 0
     const wide = atlas.clientWidth
     const high = atlas.clientHeight
-    const unit = wide * zoom / 800
-    const left = center[0] - 400 / zoom, top = center[1] - 280 / zoom
+    if (!wide || !high) return
+    const unit = scaleUnit(wide, high) * zoom
+    const width = wide / unit, height = high / unit
+    const left = center[0] - width / 2, top = center[1] - height / 2
     const visible = ([x0, y0, x1, y1]) => x1 >= left && y1 >= top &&
-      x0 <= left + 800 / zoom && y0 <= top + 560 / zoom
-    land.setAttribute('viewBox', [left, top, 800 / zoom, 560 / zoom].join(' '))
+      x0 <= left + width && y0 <= top + height
+    land.setAttribute('viewBox', zoom === 1 ? '0 0 800 560' : [left, top, width, height].join(' '))
+    mode.style.left = zoom === 1 ? (wide / 2 + 168 * unit) + 'px' : ''
+    mode.style.top = zoom === 1 ? (high / 2 - 90 * unit) + 'px' : ''
     atlas.classList.toggle('zoom', zoom > 1)
     atlas.classList.toggle('close-up', zoom > 11)
     plus.disabled = zoom >= maxZoom
@@ -182,7 +217,8 @@
 
     // Pack names in screen space, reserving room for controls and place markers.
     const toolsEdge = wide * .02 + plus.offsetWidth + 4
-    const occupied = [[0, 0, 70, 36], [0, high - 110, toolsEdge, high], [wide - 156, high - 49, wide, high]]
+    const occupied = [[0, 0, 70, 36], [wide - 64, 0, wide, 58],
+      [0, high - 110, toolsEdge, high], [wide - 156, high - 49, wide, high]]
     function fits(x, y, w, h) {
       const a = x - w / 2, b = y - h / 2, c = x + w / 2, d = y + h / 2
       if (a < 0 || b < 0 || c > wide || d > high) return false
@@ -198,8 +234,9 @@
       card.setAttribute('aria-pressed', String(on))
       marker.setAttribute('aria-pressed', String(on))
       const cityOnly = place.code.endsWith('00') && showCounties
-      let shift = zoom < 12 ? (place.shift || 0) * wide / 100 : 0
-      const em = clamp(.029 * wide, 13, 23)
+      const span = Math.min(wide, high * 800 / 560)
+      let shift = zoom < 12 ? (place.shift || 0) * span / 100 : 0
+      const em = clamp(.029 * span, 13, 23)
       const below = zoom < 12 && (place.below || (wide < 360 && x < wide * .3))
       const labelY = cityOnly ? y : y + (below ? 1 : -1) * em * 1.63
       const labelWidth = (place.name.length + 1.36) * em
@@ -299,7 +336,8 @@
 
   function relative(x, y) {
     const rect = atlas.getBoundingClientRect()
-    return [(x - rect.left) / rect.width * 800 - 400, (y - rect.top) / rect.height * 560 - 280]
+    const unit = scaleUnit(rect.width, rect.height)
+    return [(x - rect.left - rect.width / 2) / unit, (y - rect.top - rect.height / 2) / unit]
   }
   atlas.addEventListener('wheel', event => {
     if (!event.deltaY || (zoom === 1 && event.deltaY > 0) || (zoom === maxZoom && event.deltaY < 0)) return
@@ -317,7 +355,7 @@
     return { point, center, zoom, distance: Math.hypot(a[0] - b[0], a[1] - b[1]) }
   }
   atlas.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || event.target.closest('.map-tools,.map-mode,.map-reset')) return
+    if (event.button !== 0 || event.target.closest('.map-tools,.map-mode,.map-reset,.map-full')) return
     tip.hidden = true
     fingers.set(event.pointerId, [event.clientX, event.clientY])
     pressed = event.target

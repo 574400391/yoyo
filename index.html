@@ -9,14 +9,16 @@
   <title>YoYo 的奇妙星球 · YoYo Family</title>
   <link rel="icon" href="assets/planet.svg">
   <link rel="preload" href="assets/sky.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <script defer src="content.js?v=9"></script>
-  <script defer src="main.js?v=3"></script>
+  <script defer src="main.js?v=4"></script>
   <script defer src="assets/china.js?v=2"></script>
-  <script defer src="travel.js?v=2"></script>
+  <script defer src="travel.js?v=3"></script>
 </head>
 <body id="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" stroke-width="2.8"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5" stroke-width="2.8"/></symbol>
     <symbol id="pin" viewBox="0 0 28 32"><path d="M14 31C11 28 2 19 2 13a12 12 0 0 1 24 0c0 6-9 15-12 18Z" fill="currentColor"/><circle cx="14" cy="13" r="5" fill="white" stroke="none"/></symbol>
     <symbol id="pause-film" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="5"/></symbol>
     <symbol id="speaker" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z" fill="currentColor"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14" stroke-width="2"/></symbol>
@@ -39,7 +41,10 @@
         <a href="#album"><svg><use href="#camera"/></svg>成长相册</a>
         <a href="#travel"><svg><use href="#pin"/></svg>旅行打卡</a>
       </nav>
-      <button class="music" type="button" aria-pressed="false" aria-label="背景音乐" title="播放音乐"><svg><use href="#note"/></svg><span>音乐</span><i></i></button>
+      <div class="page-tools">
+        <button class="music" type="button" aria-pressed="false" aria-label="背景音乐" title="播放音乐"><svg><use href="#note"/></svg><span>音乐</span><i></i></button>
+        <button class="page-full" type="button" aria-label="网页全屏" title="网页全屏" hidden><svg><use href="#expand"/></svg></button>
+      </div>
     </div>
   </header>
   <main>
@@ -74,6 +79,7 @@
     </section>
     <section class="wrap section" id="travel" aria-labelledby="travel-title">
       <h2 id="travel-title"><svg class="rays"><use href="#rays"/></svg><svg class="emblem"><use href="#pin"/></svg>旅行打卡<svg class="rays"><use href="#rays"/></svg></h2>
+      <div class="travel-slot">
       <div class="travel-board">
         <div class="atlas" role="group" tabindex="0" aria-label="中国旅行地图，方向键平移，加减键缩放，Home 键返回全国">
           <svg class="land" viewBox="0 0 800 560" aria-hidden="true">
@@ -96,6 +102,7 @@
             <g class="dots"></g>
           </svg>
           <img class="map-art" src="assets/travel/decor.svg" alt="">
+          <button type="button" class="map-full" aria-label="地图全屏" title="地图全屏"><svg><use href="#expand"/></svg></button>
           <button type="button" class="map-mode" aria-controls="markers">
             <svg><use href="#pin"/></svg><span>放大足迹</span>
           </button>
@@ -112,6 +119,7 @@
           <h3></h3>
           <div class="places" role="group" aria-label="去过的地方"></div>
         </div>
+      </div>
       </div>
     </section>
   </main>

@@ -33,6 +33,31 @@ function markSection() {
 window.addEventListener('hashchange', markSection)
 markSection()
 
+function setFullButton(button, active, label) {
+  button.title = active ? '退出全屏' : label
+  button.setAttribute('aria-label', button.title)
+  button.querySelector('use').setAttribute('href', active ? '#shrink' : '#expand')
+}
+
+const pageFull = find('.page-full')
+const root = document.documentElement
+if (document.fullscreenEnabled || document.webkitFullscreenEnabled) {
+  const current = () => document.fullscreenElement || document.webkitFullscreenElement
+  const sync = () => setFullButton(pageFull, current() === root, '网页全屏')
+  pageFull.hidden = false
+  document.addEventListener('fullscreenchange', sync)
+  document.addEventListener('webkitfullscreenchange', sync)
+  pageFull.onclick = async () => {
+    try {
+      if (current()) await (document.exitFullscreen || document.webkitExitFullscreen).call(document)
+      else await (root.requestFullscreen || root.webkitRequestFullscreen).call(root)
+    } catch {
+      sync()
+      pageFull.title = '浏览器未允许全屏'
+    }
+  }
+}
+
 const dialog = find('dialog')
 const picture = find('.picture')
 const media = find('.memory')

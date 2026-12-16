@@ -69,6 +69,31 @@ nav a[href="#travel"] svg, #travel .emblem { color: #f55963; width: 1.05em }
 .music i::before { content: ""; display: block; background: white; width: .72em; height: .72em; border-radius: 50%; transition: transform .2s }
 .music[aria-pressed=true] i { background: #2fba8a }
 .music[aria-pressed=true] i::before { transform: translateX(.75em) }
+.page-tools { display: flex; align-items: center; gap: 8px }
+.page-full:not([hidden]), .map-full {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #1469c4;
+  background: #e7f5ff;
+  font-size: 18px;
+}
+.map-full {
+  position: absolute;
+  top: 2%;
+  right: 2%;
+  background: white;
+  box-shadow: 0 3px 10px #19588325;
+  z-index: 3;
+}
+.page-full:hover, .map-full:hover { color: white; background: var(--blue) }
+@media (min-width: 741px) and (max-width: 1120px) {
+  .music span { display: none }
+  .page-tools { gap: 4px }
+  nav { gap: 4px; font-size: 16px }
+}
 
 .hero { position: relative; overflow: hidden; background: #4bb9f8 }
 .sky { position: absolute; inset: 0; background: url("assets/sky.webp") center bottom / 100% 100% no-repeat }
@@ -467,4 +492,46 @@ dialog .close { position: absolute; z-index: 1; right: 20px; top: 20px; color: v
   .game h3 { font-size: clamp(16px,4.2vw,21px) }
   .game p { display: none }
   .play { position: absolute; top: -35px; right: 5px; width: 28px; border: 2px solid #fff; box-shadow: 0 2px 3px #0003 }
+}
+
+/* The map can fill the viewport even in browsers without native fullscreen. */
+.map-open, .map-open body { overflow: hidden; overscroll-behavior: none }
+.map-open { scroll-behavior: auto }
+.travel-board.expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: #fffdf5;
+  border-radius: 0;
+}
+.expanded .atlas { flex: 1; min-height: 0; aspect-ratio: auto; border-radius: 0; container-type: size }
+.expanded .atlas:not(.zoom) .land { height: min(100cqh, 70cqw); top: 50%; transform: translateY(-50%) }
+.expanded .map-art { object-fit: contain }
+.expanded .map-label { font-size: clamp(13px, min(2.9cqw, 4.14cqh), 23px) }
+.expanded .passport { padding: 8px; flex: none }
+.expanded .passport h3 { display: none }
+.expanded .places { grid-template-columns: repeat(6, 1fr); max-width: 1160px; width: 100%; margin: auto; gap: 6px }
+.expanded .place { flex-direction: row; font-size: clamp(14px, 1.4vw, 18px); padding: 6px 2px; gap: 4px; border-radius: 14px }
+.expanded .place img { width: clamp(28px, 4vw, 46px) }
+.expanded .place span, .expanded .place::after { display: none }
+@media (max-width: 740px) {
+  .expanded .places { grid-template-columns: repeat(3, 1fr) }
+  .expanded .place { font-size: clamp(12px, 3.5vw, 16px); min-height: 44px }
+  .expanded .place img { width: clamp(20px, 6vw, 32px) }
+  .page-full:not([hidden]) { width: 36px; height: 36px; font-size: 16px }
+}
+@media (max-width: 400px) {
+  .music span { display: none }
+  .page-tools { gap: 4px }
+}
+@media (max-height: 490px) {
+  .expanded .passport { padding: 4px }
+  .expanded .places { grid-template-columns: repeat(6, 1fr); gap: 4px }
+  .expanded .place { font-size: 13px; min-height: 38px }
+}
+@media (max-height: 490px) and (max-width: 740px) {
+  .expanded .place img { display: none }
 }
