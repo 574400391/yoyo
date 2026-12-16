@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <path id="cloud" fill="#fff" d="M0 0C-15 0-18-24 2-23C4-50 43-53 47-26C57-32 67-24 68-16C87-18 88 0 74 0Z"/>
+    <path id="wave" stroke="#73c9ed" stroke-width="3" d="M0 0q8 7 16 0 8 7 16 0 8 7 16 0"/>
+  </defs>
+  <g transform="translate(84 69)">
+    <path stroke="#ffad31" stroke-width="6" d="M0-42v-9M0 42v9M42 0h9M-42 0h-9M30-30l6-6M-30-30l-6-6M30 30l6 6M-30 30l-6 6"/>
+    <circle r="32" fill="#ffdc58" stroke="#ffae32" stroke-width="3"/>
+    <path stroke="#a85924" stroke-width="4" d="M-11-4v3M11-4v3M-5 6q5 7 10 0"/>
+    <path stroke="#ff9850" stroke-width="5" d="M-21 4h5m32 0h5"/>
+    <use href="#cloud" transform="translate(12 35) scale(.7)"/>
+  </g>
+  <use href="#cloud" transform="translate(367 83) scale(.62)" opacity=".86"/>
+  <use href="#cloud" transform="translate(712 222) scale(.75)" opacity=".9"/>
+  <use href="#wave" x="55" y="282"/><use href="#wave" x="682" y="305"/>
+  <use href="#wave" x="258" y="480"/><use href="#wave" x="302" y="498"/>
+  <use href="#wave" x="561" y="479"/>
+  <path d="M-8 514C54 524 134 465 99 444C71 427 50 497 138 477Q174 469 194 437" stroke="#439cdb" stroke-dasharray="7 10" stroke-width="4"/>
+  <g transform="translate(162 406) rotate(-15)" stroke="#2776ca" stroke-width="3.5">
+    <path fill="#fff" d="M0 2L90-10L44 51L32 23Z"/>
+    <path fill="#66b6f9" d="M32 23L90-10L42 30L44 51Z"/>
+    <path fill="#d8eeff" d="M42 30L90-10L81 48Z"/>
+  </g>
+</svg>

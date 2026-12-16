@@ -9,12 +9,15 @@
   <title>YoYo 的奇妙星球 · YoYo Family</title>
   <link rel="icon" href="assets/planet.svg">
   <link rel="preload" href="assets/sky.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script defer src="content.js?v=7"></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script defer src="content.js?v=9"></script>
   <script defer src="main.js?v=3"></script>
+  <script defer src="assets/china.js?v=2"></script>
+  <script defer src="travel.js?v=2"></script>
 </head>
 <body id="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="pin" viewBox="0 0 28 32"><path d="M14 31C11 28 2 19 2 13a12 12 0 0 1 24 0c0 6-9 15-12 18Z" fill="currentColor"/><circle cx="14" cy="13" r="5" fill="white" stroke="none"/></symbol>
     <symbol id="pause-film" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="5"/></symbol>
     <symbol id="speaker" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z" fill="currentColor"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14" stroke-width="2"/></symbol>
     <symbol id="silent" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z" fill="currentColor"/><path d="m16 9 6 6m-6 0 6-6" stroke-width="2"/></symbol>
@@ -34,6 +37,7 @@
         <a href="#home" aria-current="location"><svg><use href="#house"/></svg>首页</a>
         <a href="#games"><svg><use href="#pad"/></svg>游戏乐园</a>
         <a href="#album"><svg><use href="#camera"/></svg>成长相册</a>
+        <a href="#travel"><svg><use href="#pin"/></svg>旅行打卡</a>
       </nav>
       <button class="music" type="button" aria-pressed="false" aria-label="背景音乐" title="播放音乐"><svg><use href="#note"/></svg><span>音乐</span><i></i></button>
     </div>
@@ -67,6 +71,48 @@
     <section class="wrap section" id="album">
       <h2><svg class="rays"><use href="#rays"/></svg><svg class="emblem"><use href="#camera"/></svg>成长相册<svg class="rays"><use href="#rays"/></svg></h2>
       <div class="album-list"></div>
+    </section>
+    <section class="wrap section" id="travel" aria-labelledby="travel-title">
+      <h2 id="travel-title"><svg class="rays"><use href="#rays"/></svg><svg class="emblem"><use href="#pin"/></svg>旅行打卡<svg class="rays"><use href="#rays"/></svg></h2>
+      <div class="travel-board">
+        <div class="atlas" role="group" tabindex="0" aria-label="中国旅行地图，方向键平移，加减键缩放，Home 键返回全国">
+          <svg class="land" viewBox="0 0 800 560" aria-hidden="true">
+            <g id="regions" fill-rule="evenodd"></g>
+            <g id="detail" fill-rule="evenodd"></g>
+            <g class="bay" transform="translate(577 230)" stroke-linejoin="round">
+              <path d="M2 7H11L9 9H4Z" fill="#f98a51" stroke="#c87349" stroke-width=".25"/>
+              <path d="M6.5 7V0L2 6H6.5M7.5 2L11 6H7.5Z" fill="#fff" stroke="#59a6d4" stroke-width=".25"/>
+              <path d="M6.5 0l3 .6-3 1z" fill="#ff6569"/>
+              <path d="M0 10q1 .8 2 0t2 0t2 0m1 1q1 .8 2 0t2 0t2 0m1-7q1 .8 2 0t2 0t2 0" fill="none" stroke="#67bee7" stroke-width=".4"/>
+            </g>
+            <g class="overview">
+              <rect x="651" y="360" width="128" height="180" rx="12" fill="#dcf6ff" stroke="#85cbe7" stroke-width="2"/>
+              <svg x="653" y="364" width="124" height="148" viewBox="445 465 212 287">
+                <use href="#regions"/>
+              </svg>
+              <text x="715" y="532" font-size="20" text-anchor="middle" fill="#38709a">南海诸岛</text>
+            </g>
+            <g class="region-names" text-anchor="middle"></g>
+            <g class="dots"></g>
+          </svg>
+          <img class="map-art" src="assets/travel/decor.svg" alt="">
+          <button type="button" class="map-mode" aria-controls="markers">
+            <svg><use href="#pin"/></svg><span>放大足迹</span>
+          </button>
+          <div id="markers"></div>
+          <div class="map-tools">
+            <button type="button" aria-label="放大地图" title="放大">+</button>
+            <button type="button" aria-label="缩小地图" title="缩小">−</button>
+          </div>
+          <button type="button" class="map-reset" hidden><svg><use href="#back"/></svg>全国</button>
+          <output class="map-level"></output>
+          <div class="map-tip" hidden></div>
+        </div>
+        <div class="passport">
+          <h3></h3>
+          <div class="places" role="group" aria-label="去过的地方"></div>
+        </div>
+      </div>
     </section>
   </main>
   <footer><a href="#home"><img src="assets/planet.svg" width="46" alt="">YoYo Family <span>回到顶部 ↑</span></a></footer>

@@ -65,6 +65,16 @@ const games = [
   }
 ]
 
+// code 为公开行政区划代码，point 取自底图相应区域的 center。
+const places = [
+  { city: '北京', name: '大兴动物园', icon: 'tiger', code: '110115', point: [551, 221.81], below: true },
+  { city: '北京', name: '稻香湖', icon: 'lake', code: '110108', point: [548.4, 216.95], shift: -4 },
+  { city: '天津', name: '蓟州', icon: 'hills', code: '120119', point: [561.25, 215.75], shift: 3 },
+  { city: '秦皇岛', name: '北戴河', icon: 'beach', code: '130304', point: [582.78, 214.99] },
+  { city: '石家庄', name: '石家庄市', region: '河北', icon: 'city', code: '130100', point: [531.88, 244.33] },
+  { city: '德州', name: '欧乐堡', icon: 'castle', code: '371425', point: [558.66, 260.68] }
+]
+
 // 仅使用检查过的插画，不要把家庭原照放进仓库。
 function albumPhoto(name, title, caption, hasFilm = false) {
   return {

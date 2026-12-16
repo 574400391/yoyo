@@ -6,7 +6,7 @@
 }
 @font-face {
   font-family: Rounded;
-  src: url("assets/fonts/rounded.woff2") format("woff2");
+  src: url("assets/fonts/rounded.woff2?v=2") format("woff2");
   font-weight: 800;
   font-display: swap;
 }
@@ -54,6 +54,7 @@ nav a { gap: .42em; padding: .58em .8em; border-radius: 50px }
 nav a[aria-current], nav a:hover { color: var(--blue); background: #e7f5ff }
 nav a:nth-child(2) svg { color: #8e65ef; width: 1.48em }
 nav a:nth-child(3) svg { color: #ff923b }
+nav a[href="#travel"] svg, #travel .emblem { color: #f55963; width: 1.05em }
 .music {
   font-size: 16px;
   gap: .38em;
@@ -130,7 +131,7 @@ h3 { font-size: clamp(22px, 1.8vw, 28px); line-height: 1.25 }
   flex: none;
 }
 .play svg { width: 52%; height: 52%; margin-left: 6% }
-#album { padding-top: clamp(44px, 4vw, 70px); padding-bottom: 60px }
+#album, #travel { padding-top: clamp(44px, 4vw, 70px) }
 #album .emblem { color: #ff913a; width: 1.2em }
 .album-list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5vw }
 .photo { position: relative; border-radius: 17px; font-size: clamp(16px, 1.3vw, 20px); padding-bottom: .78em }
@@ -149,6 +150,161 @@ h3 { font-size: clamp(22px, 1.8vw, 28px); line-height: 1.25 }
 }
 .photo:nth-child(even)::before { background: #91d8ffdb; transform: rotate(5deg) }
 #album h2 { margin-bottom: 1.06em }
+#travel { padding-bottom: 60px; font: 800 16px Fredoka, Rounded, "Microsoft YaHei", sans-serif }
+.travel-board {
+  display: grid;
+  grid-template-columns: 1.85fr 1fr;
+  padding: 10px;
+  border-radius: 30px;
+  background: white;
+  box-shadow: 0 5px 0 #e6e5db, 0 10px 28px #633d1612;
+}
+.atlas {
+  position: relative;
+  align-self: center;
+  aspect-ratio: 10/7;
+  width: 100%;
+  container-type: inline-size;
+  isolation: isolate;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  border-radius: 22px;
+  background: linear-gradient(#ccefff, #aae2fc);
+  overflow: hidden;
+}
+.land, .map-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; stroke: none }
+#regions { stroke: #fffefa; stroke-width: 1.5; filter: drop-shadow(0 3px 0 #69b9cc) }
+#regions .visited, #detail .visited { fill: #ffce5e }
+#regions path, #detail path { pointer-events: visiblePainted; cursor: pointer; vector-effect: non-scaling-stroke }
+#detail path { stroke: #fffefa; stroke-width: 1.3 }
+.atlas.panning, .atlas.panning * { cursor: grabbing }
+.region-names { fill: #30615a; stroke: #ffffffad; stroke-width: 3px; paint-order: stroke; dominant-baseline: central }
+.region-names text { vector-effect: non-scaling-stroke }
+.overview { pointer-events: none }
+.overview use { pointer-events: none }
+#regions .sea-lines { fill: #328eb8; stroke: #328eb8; stroke-width: 1.6 }
+.atlas:not(.zoom) .bay, .atlas.close-up .bay { display: none }
+.dots { fill: #f24d51; stroke: white; stroke-width: 1.6 }
+.dots circle { vector-effect: non-scaling-stroke; pointer-events: all; cursor: pointer }
+.atlas [hidden] { display: none }
+.map-reset, .map-level, .map-tools, .map-tip {
+  position: absolute;
+  z-index: 2;
+  background: white;
+  box-shadow: 0 3px 10px #19588325;
+  border-radius: 18px;
+  font-size: clamp(13px, 2.2cqw, 16px);
+}
+.map-tools { left: 2%; bottom: 4%; display: grid; border-radius: 14px }
+.map-tools button { width: clamp(36px, 7cqw, 44px); aspect-ratio: 1; color: #1469c4; font: bold 25px Arial; border-radius: 14px }
+.map-tools button + button { border-top: 1px solid #d7ecf8 }
+.map-tools button:disabled { color: #adbdce; cursor: default }
+.map-tools button:enabled:active { background: #daeefa }
+.map-level { top: 3%; left: 3%; padding: .35em .72em; color: #226e8d; background: #ffffffeb; pointer-events: none }
+.atlas:not(.zoom) .map-level { display: none }
+.map-reset { display: flex; align-items: center; gap: 4px; bottom: 4%; right: calc(2% + clamp(72px, 12cqw, 82px)); padding: 0 10px; min-height: 38px; color: #1767b9 }
+.map-reset svg { width: .85em }
+.map-tip { padding: 8px 13px; border-radius: 14px; pointer-events: none; z-index: 4; line-height: 1.45; color: #183765; box-shadow: 0 4px 20px #14497740 }
+.map-tip span { display: flex; gap: 7px; align-items: center; margin-top: 3px; font-size: .94em; color: #325b87 }
+.map-tip img { width: 1.55em }
+@media (hover: hover) {
+  .atlas:not(.panning) :is(#regions,#detail) path:not(.sea-lines):hover { fill: #67cdaf }
+  .atlas:not(.panning) :is(#regions,#detail) path.visited:hover { fill: #ffae42 }
+  .map-reset:hover, .map-tools button:enabled:hover { background: #e5f5ff }
+}
+.map-mode, .map-label span {
+  display: flex;
+  align-items: center;
+  gap: .28em;
+  background: white;
+  border-radius: 50px;
+  padding: .5em .85em;
+  box-shadow: 0 3px 0 #437bad38, 0 4px 12px #10539924;
+  white-space: nowrap;
+}
+.map-mode {
+  position: absolute;
+  left: 71%;
+  top: 34%;
+  transform: translate(-100%, -100%);
+  font-size: clamp(14px, 3cqw, 24px);
+  min-height: 40px;
+  z-index: 1;
+}
+.map-mode svg { color: #f55963; width: 1em }
+.map-mode::after {
+  content: "";
+  position: absolute;
+  right: .6em;
+  bottom: -.53em;
+  border: .45em solid transparent;
+  border-top: .6em solid white;
+  border-bottom: 0;
+}
+.zoom .map-art, .zoom .overview, .zoom .map-mode::after { display: none }
+.zoom #regions { filter: none; stroke-width: 1.6 }
+.zoom .map-mode { top: auto; bottom: 4%; left: auto; right: 2%; transform: none; padding: 0 10px; min-height: 38px; font-size: clamp(13px, 2.2cqw, 16px) }
+.zoom .map-mode svg { width: 1em }
+.map-label {
+  position: absolute;
+  border-radius: 50px;
+  font-size: clamp(13px, 2.9cqw, 23px);
+  transform: translate(calc(-50% + var(--shift)), calc(-100% - .58em));
+}
+.map-label.below { transform: translate(calc(-50% + var(--shift)), .6em) }
+.map-label span { padding: .32em .64em; min-height: 2.1em }
+.map-label::after { content: ""; position: absolute; inset: -.45em -.15em -.95em }
+.map-label.below::after { inset-block: -.95em -.45em }
+.map-label::before {
+  content: "";
+  position: absolute;
+  top: calc(100% + .58em);
+  left: calc(50% - var(--shift));
+  transform: translate(-50%, -50%);
+  width: .62em;
+  height: .62em;
+  background: #f55963;
+  border-radius: 50%;
+  border: .14em solid white;
+  box-shadow: 0 1px 4px #85441561;
+}
+.map-label.below::before { top: -.6em }
+.map-label.city-only::before { display: none }
+.map-label.city-only { transform: translate(-50%, -50%) }
+.map-label[aria-pressed=true] span { background: #d93749; color: white }
+.map-label[aria-pressed=true]::before { box-shadow: 0 0 0 .34em #e1344838; background: #d93749 }
+@media (hover: hover) {
+  .map-mode:hover, .map-label:hover span { color: white; background: #177bea }
+  .map-mode:hover svg { color: white }
+  .map-mode:hover::after { border-top-color: #177bea }
+}
+.passport { display: flex; flex-direction: column; padding: min(1vw, 16px) min(1vw, 16px) min(1vw, 16px) min(1.6vw, 24px) }
+.passport h3 { text-align: center; font-size: clamp(15px, 1.48vw, 22px); white-space: nowrap; margin-bottom: .7em }
+.passport h3 b { font-size: 1.38em; color: #ef7926 }
+.passport h3 span { margin: 0 .38em; color: #90a6bd }
+.places { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(7px, .9vw, 14px); flex: 1 }
+.place {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: .12em;
+  padding: .32em;
+  background: #fff8e8;
+  border: 2px dashed #f5d79b;
+  border-radius: 18px;
+  font-size: clamp(16px, 1.42vw, 22px);
+  transition: transform .2s;
+}
+.place:nth-child(4n+2), .place:nth-child(4n+3) { background: #eefaff; border-color: #b7e4fb }
+.place img { width: clamp(42px, 5.1vw, 76px); height: auto }
+.place span { color: #526888; font-size: max(13px, .73em) }
+.place[aria-pressed=true] { background: #fff1ee; border: 2px solid #fa7275; color: #c73148 }
+.place[aria-pressed=true]::after { content: "✓"; position: absolute; top: .4em; right: .48em; font-size: .8em; color: white; background: #e54a58; border-radius: 50%; width: 1.45em; line-height: 1.45 }
+@media (hover: hover) { .place:hover { transform: translateY(-3px) } }
 footer { padding: 26px 0; background: #e5f6ff; color: #1d68b9; font-size: 20px }
 footer a { width: fit-content; margin: auto; gap: 8px }
 footer img { width: 40px }
@@ -217,6 +373,11 @@ dialog .close { position: absolute; z-index: 1; right: 20px; top: 20px; color: v
   nav { gap: 6px }
 }
 @media (max-width: 940px) {
+  nav a { padding-inline: .45em; gap: .25em }
+  .travel-board { grid-template-columns: 1.65fr 1fr }
+  .passport { padding-block: 0 }
+  .passport h3 { margin-bottom: .35em }
+  .place { gap: 0; padding: .2em }
   .intro { margin-left: 1% }
   h1 { font-size: min(9.2vw, 4.8em) }
   .actions a { padding-inline: 1em }
@@ -231,13 +392,26 @@ dialog .close { position: absolute; z-index: 1; right: 20px; top: 20px; color: v
   .music { padding: 10px }
   .music span { display: none }
 }
+@media (min-width: 741px) and (max-width: 800px) {
+  .brand { font-size: 23px }
+  nav { font-size: 16px }
+}
 @media (max-width: 740px) {
   .bar { height: auto; padding: 9px 0 7px; flex-wrap: wrap; gap: 6px }
   .brand { font-size: 24px }
   .music { font-size: 14px; padding: 6px 10px }
   .music span { display: inline }
   nav { order: 3; width: 100%; font-size: clamp(14px, 4vw, 17px); justify-content: space-around; gap: 0 }
-  nav a { padding: .46em .58em; gap: .3em }
+  nav a { padding: .6em .28em; gap: .16em; white-space: nowrap }
+  nav svg, nav a:nth-child(2) svg { width: 1em }
+  #travel { width: min(96%, 540px); padding-bottom: 34px }
+  .travel-board { grid-template-columns: 1fr; padding: 6px; border-radius: 22px }
+  .atlas { border-radius: 17px }
+  .passport { padding: 14px 4px 6px }
+  .passport h3 { font-size: 17px; margin-bottom: .65em }
+  .places { grid-template-columns: repeat(3, 1fr) }
+  .place { padding: .45em .1em; gap: .14em; font-size: clamp(15px, 4vw, 18px) }
+  .place img { width: 52px }
   .hero { background: linear-gradient(155deg, #79d7ff, #43b6f9 58%); padding: 20px 0 calc(min(58vw, 330px) + 16px) }
   .hero .wrap { justify-content: center; height: auto; min-height: 0 }
   .sky {
@@ -263,6 +437,8 @@ dialog .close { position: absolute; z-index: 1; right: 20px; top: 20px; color: v
   .photo:last-child:nth-child(odd) { grid-column: 1/-1; width: calc(50% - 7px); justify-self: center }
 }
 @media (max-width: 360px) {
+  nav { font-size: 13px }
+  nav a { padding-inline: .15em }
   .actions a { padding-inline: .75em }
   .game p { font-size: 13px }
   .brand { font-size: 21px }
