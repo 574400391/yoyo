@@ -66,29 +66,30 @@ const games = [
 ]
 
 // 仅使用检查过的插画，不要把家庭原照放进仓库。
-function albumPhoto(name, title, caption) {
+function albumPhoto(name, title, caption, hasFilm = false) {
   return {
     title,
     caption,
     image: 'assets/album/' + name + '.webp',
-    thumbnail: 'assets/album/thumbs/' + name + '.webp'
+    thumbnail: 'assets/album/thumbs/' + name + '.webp',
+    film: hasFilm ? 'assets/album/films/' + name + '.mp4' : null
   }
 }
 
 const memories = [
-  albumPhoto('greenhouse', '温室里的长颈鹿', '长颈鹿坐下来，刚好和我一样高！'),
-  albumPhoto('waterfall', '和爸爸听瀑布', '瀑布哗啦啦，我趴在爸爸肩上笑哈哈。'),
-  albumPhoto('two-rocks', '一人一座山', '你站那座山，我站这座山，中间只隔一步远。'),
-  albumPhoto('peek', '从指缝里看你', '两根手指搭个小窗户，嘿，看见你啦！'),
-  albumPhoto('golden-flowers', '两朵小黄花', '一人一朵小黄花，身后还有一整片晚霞。'),
-  albumPhoto('salute', '换个姿势再来', '一、二、三！这次把剪刀手举到帽檐边。'),
-  albumPhoto('willows', '花海里的妈妈', '妈妈戴着粉口罩，我还是看见她笑了。'),
-  albumPhoto('rainbow-walk', '牵着彩虹去看海', '彩虹穿在身上，小手牵在妈妈手里。'),
-  albumPhoto('sandcastle', '沙滩上的小秘密', '妈妈把手伸过来，猜猜我的小拳头里藏了什么？'),
-  albumPhoto('tricycle', '妈妈请上车', '小司机握好车把，载着妈妈拐个大弯！'),
-  albumPhoto('autumn', '落叶里的笑声', '脚下一踩，咔嚓咔嚓，树叶也会讲笑话！'),
-  albumPhoto('blue', '蓝色的全家福', '我们三个挤一挤，让小鱼也游进镜头里。'),
-  albumPhoto('train', '小小列车长', '扶好我的蓝帽子，和妈妈一起出发啦！'),
-  albumPhoto('picnic', '树荫下的野餐', '阳光从树叶缝里钻出来，给我的烤肠加点料。'),
-  albumPhoto('gong', '看我这一招', '大锣还没响，小小功夫高手已经摆好架势了！')
+  albumPhoto('greenhouse', '温室里的长颈鹿', '长颈鹿坐下来，刚好和我一样高！', true),
+  albumPhoto('waterfall', '和爸爸听瀑布', '瀑布哗啦啦，我趴在爸爸肩上笑哈哈。', true),
+  albumPhoto('two-rocks', '一人一座山', '你站那座山，我站这座山，中间只隔一步远。', true),
+  albumPhoto('peek', '从指缝里看你', '两根手指搭个小窗户，嘿，看见你啦！', true),
+  albumPhoto('golden-flowers', '两朵小黄花', '一人一朵小黄花，身后还有一整片晚霞。', true),
+  albumPhoto('salute', '换个姿势再来', '一、二、三！这次把剪刀手举到帽檐边。', true),
+  albumPhoto('willows', '花海里的妈妈', '妈妈戴着粉口罩，我还是看见她笑了。', true),
+  albumPhoto('rainbow-walk', '牵着彩虹去看海', '彩虹穿在身上，小手牵在妈妈手里。', true),
+  albumPhoto('sandcastle', '沙滩上的小秘密', '妈妈把手伸过来，猜猜我的小拳头里藏了什么？', true),
+  albumPhoto('tricycle', '妈妈请上车', '小司机握好车把，载着妈妈拐个大弯！', true),
+  albumPhoto('autumn', '落叶里的笑声', '脚下一踩，咔嚓咔嚓，树叶也会讲笑话！', true),
+  albumPhoto('blue', '蓝色的全家福', '我们三个挤一挤，让小鱼也游进镜头里。', true),
+  albumPhoto('train', '小小列车长', '扶好我的蓝帽子，和妈妈一起出发啦！', true),
+  albumPhoto('picnic', '树荫下的野餐', '阳光从树叶缝里钻出来，给我的烤肠加点料。', true),
+  albumPhoto('gong', '看我这一招', '大锣还没响，小小功夫高手已经摆好架势了！', true)
 ]

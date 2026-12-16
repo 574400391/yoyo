@@ -35,10 +35,123 @@ markSection()
 
 const dialog = find('dialog')
 const picture = find('.picture')
+const media = find('.memory')
+const watch = find('.watch')
+const filmControls = find('.film-controls')
+const toggleFilm = find('.toggle-film')
+const volume = find('.volume')
+const seek = find('.seek')
+const statusText = find('.film-status')
+let film = null
+let muted = true
+let fadeTimer
 let current = 0
+
+function showControls() {
+  clearTimeout(fadeTimer)
+  filmControls.classList.remove('quiet')
+  if (film && !film.paused) {
+    fadeTimer = setTimeout(() => filmControls.classList.add('quiet'), 1900)
+  }
+}
+
+function showStill(label = '播放短片') {
+  const player = film
+  film = null
+  if (player) {
+    player.pause()
+    player.removeAttribute('src')
+    player.load()
+    player.remove()
+    updateAudio()
+  }
+  clearTimeout(fadeTimer)
+  statusText.textContent = ''
+  filmControls.hidden = true
+  watch.hidden = !memories[current].film
+  find('.watch span').textContent = label
+}
+
+function syncPlayback() {
+  if (!film) return
+  toggleFilm.setAttribute('aria-label', film.paused ? '继续播放' : '暂停')
+  find('.toggle-film use').setAttribute('href', film.paused ? '#play' : '#pause-film')
+  volume.setAttribute('aria-label', film.muted ? '开启声音' : '静音')
+  find('.volume use').setAttribute('href', film.muted ? '#silent' : '#speaker')
+  showControls()
+  updateAudio()
+}
+
+function playFilm(player) {
+  player.play().catch(error => {
+    if (error.name !== 'AbortError' && film === player) player.onerror()
+  })
+}
+
+watch.onclick = () => {
+  const item = memories[current]
+  if (!item.film || film) return
+  // Each selection owns its own element so late events can't change the next photo.
+  const player = document.createElement('video')
+  film = player
+  player.playsInline = true
+  player.muted = muted
+  player.poster = item.image
+  player.setAttribute('aria-label', item.title + ' · 动画短片')
+  player.onloadedmetadata = () => {
+    if (player === film) seek.max = player.duration
+  }
+  player.ontimeupdate = () => {
+    if (player !== film) return
+    seek.value = player.currentTime
+    find('.film-controls time').textContent = '0:' + String(Math.floor(player.currentTime)).padStart(2, '0')
+  }
+  player.onwaiting = () => {
+    if (player === film) statusText.textContent = '短片加载中…'
+  }
+  player.onplaying = player.onpause = () => {
+    if (player !== film) return
+    statusText.textContent = ''
+    syncPlayback()
+  }
+  player.onended = () => {
+    if (player === film) showStill('再看一次')
+  }
+  player.onerror = () => {
+    if (player !== film) return
+    showStill('重新播放')
+    statusText.textContent = '短片暂时无法播放'
+  }
+  watch.hidden = true
+  filmControls.hidden = false
+  statusText.textContent = '短片加载中…'
+  media.insertBefore(player, watch)
+  player.ontimeupdate()
+  player.src = item.film
+  playFilm(player)
+  syncPlayback()
+}
+toggleFilm.onclick = () => {
+  if (!film) return
+  if (film.paused) playFilm(film)
+  else film.pause()
+}
+volume.onclick = () => {
+  if (!film) return
+  muted = film.muted = !film.muted
+  syncPlayback()
+}
+seek.oninput = () => {
+  if (film && film.readyState) film.currentTime = Number(seek.value)
+  showControls()
+}
+find('.still').onclick = () => showStill()
+media.onpointermove = () => { if (film) showControls() }
+dialog.addEventListener('close', () => showStill())
 
 function showPhoto(index) {
   current = (index + memories.length) % memories.length
+  showStill()
   const item = memories[current]
   picture.src = item.image
   picture.alt = item.title
@@ -70,17 +183,24 @@ dialog.addEventListener('click', event => {
       event.clientY < box.top || event.clientY > box.bottom) dialog.close()
 })
 dialog.addEventListener('keydown', event => {
+  if (event.target === seek) return
   if (event.key === 'ArrowLeft') showPhoto(current - 1)
   if (event.key === 'ArrowRight') showPhoto(current + 1)
 })
-let startX
-picture.addEventListener('pointerdown', event => {
-  startX = event.clientX
-  picture.setPointerCapture(event.pointerId)
+let gesture
+media.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || (event.target !== picture && event.target !== film)) return
+  gesture = { id: event.pointerId, x: event.clientX, y: event.clientY }
+  event.target.setPointerCapture(event.pointerId)
 })
-picture.addEventListener('pointerup', event => {
-  const distance = event.clientX - startX
-  if (Math.abs(distance) > 44) showPhoto(current + (distance < 0 ? 1 : -1))
+media.addEventListener('pointercancel', () => { gesture = null })
+media.addEventListener('pointerup', event => {
+  if (gesture?.id !== event.pointerId) return
+  const dx = event.clientX - gesture.x
+  const dy = event.clientY - gesture.y
+  gesture = null
+  if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy)) showPhoto(current + (dx < 0 ? 1 : -1))
+  else if (event.target === film && Math.hypot(dx, dy) < 10) toggleFilm.click()
 })
 
 // A quiet, locally synthesized music-box loop. Only start after a click.
@@ -126,7 +246,7 @@ function createMusic() {
 
 function updateAudio() {
   if (!audio) return
-  if (playing && !document.hidden) audio.resume()
+  if (playing && !document.hidden && (!film || film.muted || film.paused)) audio.resume()
   else audio.suspend()
 }
 const AudioEngine = window.AudioContext || window.webkitAudioContext
@@ -138,4 +258,7 @@ music.onclick = () => {
   music.title = playing ? '暂停音乐' : '播放音乐'
   updateAudio()
 }
-document.addEventListener('visibilitychange', updateAudio)
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) film?.pause()
+  updateAudio()
+})

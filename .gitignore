@@ -6,6 +6,7 @@
 *.dng
 *.mov
 *.mp4
+!assets/album/films/*.mp4
 *.log
 .DS_Store
 Thumbs.db

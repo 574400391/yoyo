@@ -41,6 +41,19 @@
 }
 ```
 
+### 相册短片
+
+首页只加载缩略图。打开照片再点「播放短片」才会加载对应的 8 秒视频。默认静音，可暂停、拖动进度、重播或切回照片。翻页、关闭相册都会停止播放。短片使用已公开的插画、动画场景和合成音乐，不需要在线生成服务或 API 密钥。
+
+站点直接提供预先生成的 MP4。新插画可以先按上面的方式只显示照片。制作短片时，在 [tools/album-movies.cjs](tools/album-movies.cjs) 的 `scenes` 里以插画文件名为键，设置取景中心、推进幅度和动画函数。用 Node.js 运行以下命令，需安装带 libx264 和 AAC 编码器的 FFmpeg，可通过环境变量 `FFMPEG` 指定可执行文件路径。
+
+```sh
+npm install --no-save --package-lock=false @napi-rs/canvas@1.2.1
+node tools/album-movies.cjs rainbow-walk
+```
+
+上例只重新生成 `assets/album/films/rainbow-walk.mp4`，省略名称会重建所有短片。核对视频后，在对应的 `albumPhoto` 调用中传入第四个参数 `true`。短片目录仅放允许公开的成品。
+
 本地圆体字体只包含已有页面使用的字形。新增文字中缺少的字形会使用系统字体。字体授权说明在 assets/fonts 目录。
 
 ## 发布
