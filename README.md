@@ -31,7 +31,7 @@
 
 播放按钮支持 purple、blue、orange 和 green。站内游戏使用相对路径，例如 `games/cars/`。独立游戏填写完整的在线网址。
 
-为相册添加回忆时，先在仓库外把原照转成方形插画，确认没有个人信息及定位元数据后再将 WebP 插画放进 assets/album。在 memories 数组添加一项。
+为相册添加回忆时，先在仓库外把原照转成方形插画，确认没有个人信息及定位元数据后再将 WebP 插画放进 assets/album。把同名的 480 像素缩略图放进 assets/album/thumbs，然后在 memories 数组里添加 `albumPhoto('文件名不含扩展名', '回忆标题', '点开大图时显示的一句话')`。如果只有大图，也可以用以下写法。
 
 ```js
 {

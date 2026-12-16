@@ -52,7 +52,7 @@ memories.forEach((item, index) => {
   photo.type = 'button'
   photo.className = 'photo'
   photo.setAttribute('aria-haspopup', 'dialog')
-  photo.append(makeImage(item.image), item.title)
+  photo.append(makeImage(item.thumbnail || item.image), item.title)
   photo.onclick = () => {
     showPhoto(index)
     dialog.showModal()
