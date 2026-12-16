@@ -349,3 +349,149 @@ article a,
     display: none;
   }
 }
+
+#level {
+  width: auto;
+  padding-right: 0.6em;
+  white-space: nowrap;
+}
+#level svg {
+  width: 0.9em;
+}
+#game[data-stage='2'] {
+  background-image: linear-gradient(#ff95ca99, #ffdeb050), url(sky.webp);
+}
+#game[data-stage='3'] {
+  background-image: linear-gradient(#ff944ac9, #ffe8a15c), url(sky.webp);
+}
+#game[data-stage='4'] {
+  background-image: linear-gradient(#4783dca6, #cdfeffc4), url(sky.webp);
+}
+#game[data-stage='5'] {
+  background-image: linear-gradient(#be81f2cf, #ffb5c6a6), url(sky.webp);
+}
+#game[data-stage='6'] {
+  background-image: linear-gradient(#121549f7, #543092dc 61%, #ff869da3), url(sky.webp);
+}
+#game[data-stage='7'] {
+  background-image: linear-gradient(#6663ed99, #ffddfc69), url(sky.webp);
+}
+.boost #buttons #dash:not(.cool),
+.boost kbd:last-child {
+  box-shadow:
+    0 0 0 5px #ffe99c,
+    0 0 20px 10px #ff9000;
+  background: #ff8116;
+  color: white;
+}
+article {
+  width: min(94%, 470px);
+}
+article #next {
+  background: #10b57c;
+  box-shadow: 0 4px #087450;
+}
+article #pick {
+  background: #fa8b25;
+  box-shadow: 0 4px #cc581d;
+}
+article #next:not([hidden]) {
+  display: flex;
+  margin: 0.25em auto 0.5em;
+}
+#map {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #193357a6;
+  backdrop-filter: blur(5px);
+}
+.atlas {
+  width: min(94%, 790px);
+  background: #fff9ea;
+  border: 5px solid white;
+  box-shadow: 0 7px 0 #709fd6;
+  border-radius: 1.75em;
+  padding: 0.8em 1.2em 1.15em;
+  font-size: clamp(13px, min(2.5vw, 4.4vh), 21px);
+}
+.map-title {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  margin-bottom: 0.8em;
+}
+.map-title h2 {
+  margin: 0 auto 0 0.15em;
+  font-size: 1.4em;
+}
+#closeMap {
+  width: 1.7em;
+  height: 1.7em;
+  font-size: 1.4em;
+}
+#routes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8em;
+}
+#routes button {
+  position: relative;
+  flex-direction: column;
+  background: #fff;
+  gap: 0.15em;
+  padding: 0.4em 0.1em 0.55em;
+  border-radius: 1em;
+  border: 3px solid white;
+}
+#routes button[aria-current],
+#routes button:hover {
+  background: #e4f5ff;
+  border-color: #309af3;
+}
+#routes button:nth-child(n + 5) {
+  transform: translateX(54%);
+}
+#routes b {
+  position: absolute;
+  top: 0.5em;
+  left: 0.6em;
+  font-size: 0.76em;
+  color: #5884b7;
+}
+#routes span {
+  font-size: 1.8em;
+  line-height: 1.25;
+}
+#routes small {
+  color: #956121;
+  font-size: 0.78em;
+}
+@media (max-height: 370px) {
+  .atlas {
+    font-size: 12px;
+  }
+  article {
+    font-size: 13px;
+  }
+}
+@media (orientation: portrait) {
+  .turned .atlas {
+    font-size: clamp(12px, 4vw, 20px);
+  }
+  .turned article {
+    font-size: clamp(12px, 4vw, 20px);
+  }
+}
+@media (max-width: 600px) and (orientation: landscape) {
+  #meter {
+    display: none;
+  }
+  #stars {
+    margin-left: auto;
+  }
+  header {
+    font-size: 14px;
+  }
+}

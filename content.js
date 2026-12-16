@@ -2,7 +2,7 @@
 const games = [
   {
     title: '飞兔大冒险',
-    intro: '跳过风铃浮岛，点亮灯塔！',
+    intro: '跳过七座浮岛，点亮灯塔！',
     cover: 'assets/games/jump.webp',
     url: 'games/jump/',
     color: 'green'

@@ -9,9 +9,9 @@
     <meta name="theme-color" content="#53c4ff" />
     <title>飞兔大冒险 · 风铃浮岛</title>
     <link rel="icon" href="../../assets/planet.svg" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=7" />
     <link rel="preload" as="image" href="sky.webp" />
-    <script type="module" src="main.js"></script>
+    <script type="module" src="main.js?v=7"></script>
   </head>
   <body>
     <main id="game">
@@ -20,7 +20,9 @@
         <a href="../../#games" aria-label="回游戏乐园"
           ><svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7M7 12h14" /></svg
         ></a>
-        <div id="level"><b>01</b>风铃浮岛</div>
+        <button id="level" aria-label="选择关卡">
+          <b>01</b><span>风铃浮岛</span><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" /></svg>
+        </button>
         <div id="meter"><i></i><span>🚩</span></div>
         <div id="stars">
           <svg viewBox="0 0 32 32"><path d="M16 2L21 11 31 13 23 20 25 30 16 25 7 30 9 20 1 13 11 11Z" /></svg
@@ -53,9 +55,20 @@
           <div id="badge">🚩</div>
           <h1></h1>
           <p></p>
-          <button id="resume">继续冒险</button><button id="restart">重新开始</button>
+          <button id="resume">继续冒险</button><button id="next" hidden>下一关</button
+          ><button id="restart">重新开始</button>
+          <button id="pick" hidden>选择关卡</button>
           <a href="../../#games">回游戏乐园</a>
         </article>
+      </section>
+      <section id="map" hidden aria-label="选择关卡">
+        <div class="atlas">
+          <div class="map-title">
+            <h2>飞兔大冒险</h2>
+            <span id="total"></span><button id="closeMap" aria-label="关闭选关">×</button>
+          </div>
+          <div id="routes"></div>
+        </div>
       </section>
     </main>
     <div id="turn">

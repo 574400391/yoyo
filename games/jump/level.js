@@ -75,17 +75,46 @@ export function newRun(level = island) {
     flags: 0,
     taken: new Set(),
     won: false,
-    floors: level.platforms.map(([l, r, y, type]) => ({ l, r, y, type, offset: 0 })),
+    floors: level.platforms.map(([l, r, y, type]) => ({
+      l,
+      r,
+      y,
+      type,
+      offset: 0,
+      previousY: y,
+      timer: 0,
+      gone: 0,
+    })),
   }
 }
 export function tick(p, input, emit = () => {}) {
   if (p.won) return
   p.time += DT
   for (const [i, f] of p.floors.entries()) {
-    if (f.type !== 'ferry') continue
-    const shift = Math.sin(p.time * 1.6) * 0.68
+    f.previousY = f.y
+    if (f.type === 'cookie') {
+      if (f.gone > 0) f.gone = Math.max(0, f.gone - DT)
+      else if (f.timer > 0) {
+        f.timer = Math.max(0, f.timer - DT)
+        if (!f.timer) {
+          f.gone = 2
+          if (p.ground === i) p.ground = -1
+          emit('crumble', i)
+        }
+      }
+    }
+    if (f.type !== 'ferry' && f.type !== 'lift') continue
+    const vertical = f.type === 'lift'
+    const shift = vertical
+      ? Math.sin(p.time * 1.65 + i * 1.1) * 0.82
+      : Math.sin(p.time * 1.6) * (p.level.travel ?? 0.68)
     const dx = shift - f.offset
     f.offset = shift
+    if (vertical) {
+      f.y = p.level.platforms[i][2] + shift
+      if (p.ground === i) p.y = p.lastFloor = f.y
+      continue
+    }
     f.l += dx
     f.r += dx
     if (p.ground === i) p.x += dx
@@ -105,6 +134,7 @@ export function tick(p, input, emit = () => {}) {
       p.usedDash = false
       p.buffered = 0
       p.grace = 0.13
+      for (const f of p.floors) f.gone = f.timer = 0
       emit('back')
     }
     return
@@ -154,7 +184,15 @@ export function tick(p, input, emit = () => {}) {
   }
   if (p.vy <= 0)
     for (const [i, f] of p.floors.entries()) {
-      if (p.x < f.l - 0.16 || p.x > f.r + 0.16 || before < f.y - 0.001 || p.y > f.y) continue
+      if (
+        f.gone ||
+        p.x < f.l - 0.16 ||
+        p.x > f.r + 0.16 ||
+        before < (old === i ? f.y : f.previousY) - 0.001 ||
+        p.y > f.y
+      )
+        continue
+      if (f.type === 'cookie' && !f.timer) f.timer = p.level.crumble
       if (old < 0 && p.vy < -3) emit('land')
       p.ground = i
       p.vy = 0
@@ -170,7 +208,8 @@ export function tick(p, input, emit = () => {}) {
       emit('spring')
     }
   }
-  p.level.stars.forEach(([x, y], i) => {
+  p.level.stars.forEach((_, i) => {
+    const [x, y] = starPosition(p, i)
     if (!p.taken.has(i) && Math.hypot(p.x - x, (p.y + 0.86 - y) * 0.77) < 0.86) {
       p.taken.add(i)
       emit('star', i)
@@ -191,4 +230,11 @@ export function tick(p, input, emit = () => {}) {
     p.won = true
     emit('win')
   }
+}
+
+export function starPosition(p, index) {
+  const [x, y, anchor] = p.level.stars[index]
+  const f = p.floors[anchor]
+  if (!f) return [x, y]
+  return f.type === 'lift' ? [x, y + f.offset] : [x + f.offset, y]
 }

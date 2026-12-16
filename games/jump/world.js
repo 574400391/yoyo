@@ -1,6 +1,6 @@
 import * as T from './three.module.min.js'
 import { RoundedBoxGeometry } from './RoundedBoxGeometry.js'
-import { clamp } from './level.js'
+import { clamp, starPosition } from './level.js?v=7'
 
 const cache = new Map(),
   materials = new Map()
@@ -169,23 +169,77 @@ function rabbit(scene) {
     }
   }
 }
-function tree(g, x, size) {
+const colors = [
+  [0x9cdb32, 0x54b833, 0x218e62, 0x91d52e],
+  [0xc2ef64, 0x5abc69, 0xc3407d, 0xffacd4],
+  [0xffce53, 0xee8033, 0xc35322, 0xffb628],
+  [0xf5ffff, 0x80defe, 0x257497, 0xc1faff],
+  [0xffcee3, 0xfa779e, 0xb64a98, 0xff90cb],
+  [0xb9acff, 0x7854d9, 0x5439a7, 0x9277ee],
+  [0x69ebc9, 0x32be9d, 0x287598, 0x1ee8cf],
+]
+const rainbow = [0xfc525e, 0xff9035, 0xffe045, 0x58db7c, 0x37c5ff, 0x8e72ef]
+function tree(g, x, size, stage) {
   const t = group(g, x, 0, -0.99)
   t.scale.setScalar(size)
+  const [, , dark, light] = colors[stage]
+  if (stage === 3) {
+    cylinder(t, 0x654361, 0, 0.45, 0, 0.23, 0.26, 0.9)
+    for (let i = 0; i < 3; i++) {
+      cylinder(t, dark, 0, 1.4 + i * 0.94, 0, 0.04, 1.23 - i * 0.21, 1.95, 9)
+      cylinder(t, 0xf1ffff, 0, 1.67 + i * 0.94, 0, 0.04, 1.02 - i * 0.17, 1.64, 9)
+    }
+    return
+  }
+  if (stage === 4) {
+    cylinder(t, cream, 0, 1.45, 0, 0.12, 0.12, 2.9)
+    ball(t, cream, 0, 3, 0, 1.12, 1.12, 0.26)
+    for (let i = 0; i < 20; i++) {
+      const a = i * 0.54,
+        r = 0.2 + i * 0.04
+      ball(t, 0xff437c, Math.cos(a) * r, 3 + Math.sin(a) * r, 0.215, 0.16, 0.16, 0.072)
+    }
+    return
+  }
+  if (stage === 5) {
+    for (let i = -1; i <= 1; i++) {
+      const crystal = group(t, i * 0.32, 0, 0)
+      crystal.rotation.z = -i * 0.37
+      const h = i === 0 ? 3.2 : 1.9,
+        color = i === 0 ? 0x7051db : 0xc154cd
+      cylinder(crystal, color, 0, h / 2, 0, 0.48, 0.36, h, 6)
+      cylinder(crystal, i === 0 ? 0x66dfff : 0xff85d8, 0, h + 0.4, 0, 0.01, 0.48, 0.81, 6)
+    }
+    return
+  }
+  if (stage === 6) {
+    t.position.z = -2.7
+    for (let i = 0; i < 6; i++) {
+      mesh(
+        t,
+        geometry('arc' + i, () => new T.TorusGeometry(3.48 - 0.25 * i, 0.136, 6, 36, Math.PI)),
+        rainbow[i],
+        0,
+        0.12,
+        0,
+      )
+    }
+    return
+  }
   cylinder(t, 0x975337, 0, 1.09, 0, 0.14, 0.26, 2.25, 9)
   for (let i = -1; i <= 1; i += 2)
     cylinder(t, 0x975337, i * 0.34, 1.5, 0, 0.09, 0.12, 1.18, 9).rotation.z = -i * 0.79
-  ball(t, 0x218e62, 0, 2.25, 0, 1.38, 0.92, 0.86)
-  ball(t, 0x56bd41, -0.63, 2.61, 0.01, 0.88, 0.91, 0.86)
-  ball(t, 0x6bc930, 0.69, 2.54, 0.04, 0.82, 0.88, 0.87)
-  ball(t, 0x91d52e, 0, 3.12, 0, 1.09, 1.13, 0.93)
+  ball(t, dark, 0, 2.25, 0, 1.38, 0.92, 0.86)
+  ball(t, [0x56bd41, 0xf479b3, 0xf08026][stage], -0.63, 2.61, 0.01, 0.88, 0.91, 0.86)
+  ball(t, [0x6bc930, 0xff8bc2, 0xff8a36][stage], 0.69, 2.54, 0.04, 0.82, 0.88, 0.87)
+  ball(t, light, 0, 3.12, 0, 1.09, 1.13, 0.93)
   for (const [xx, y] of [
     [-0.81, 2.6],
     [0.39, 3.22],
     [0.92, 2.35],
     [-0.33, 3.64],
   ])
-    ball(t, 0xff652d, xx, y, 0.82, 0.148)
+    ball(t, stage === 1 ? 0xfff0eb : 0xff652d, xx, y, 0.82, 0.148)
 }
 function flower(g, x, z, c) {
   cylinder(g, leaf, x, 0.18, z, 0.025, 0.032, 0.4, 6)
@@ -194,9 +248,32 @@ function flower(g, x, z, c) {
     ball(g, c, x + Math.sin(i * 1.257) * 0.12, 0.39 + Math.cos(i * 1.257) * 0.12, z, 0.094)
   ball(g, gold, x, 0.39, z + 0.08, 0.093)
 }
-function islandModel(scene, f, index) {
+function islandModel(scene, f, index, stage) {
   const w = f.r - f.l,
     root = group(scene, (f.r + f.l) / 2, f.y, 0)
+  if (f.type === 'lift') {
+    box(root, 0x1d7bd6, 0, -0.38, 0, w, 0.72, 2, 0.18)
+    box(root, 0x96faff, 0, -0.11, 0, w + 0.04, 0.23, 2.06)
+    for (const side of [-1, 1]) {
+      for (const dir of [-1, 1]) {
+        box(root, cream, side * w * 0.27 + dir * 0.115, -0.46, 1, 0.36, 0.09, 0.08).rotation.z = -dir * 0.62
+      }
+    }
+    for (let x = -w / 2 + 0.27; x < w / 2; x += 0.5)
+      cylinder(root, 0x5edfff, x, -0.8, 0.76, 0.17, 0, 0.4 + 0.26 * Math.sin(x * 7), 5)
+    bake(root)
+    return root
+  }
+  if (f.type === 'cookie') {
+    box(root, 0xaa5932, 0, -0.43, 0, w, 0.52, 2, 0.19)
+    box(root, 0xffbf61, 0, -0.21, 0, w, 0.43, 2.08, 0.18)
+    for (let x = -w / 2 + 0.24; x < w / 2; x += 0.34) {
+      ball(root, 0x863723, x, -0.22, 1.01, 0.09, 0.09, 0.06)
+      ball(root, 0x974825, x, 0.005, Math.sin(x * 6) * 0.64, 0.095, 0.018, 0.1)
+    }
+    bake(root)
+    return root
+  }
   if (f.type) {
     box(root, 0xa5daf7, 0, -0.29, 0, w, 0.57, 2, 0.26)
     for (let x = -w / 2 + 0.28; x < w / 2; x += 0.46) ball(root, 0xfffeff, x, -0.29, 0.78, 0.385, 0.31, 0.36)
@@ -204,31 +281,28 @@ function islandModel(scene, f, index) {
     bake(root)
     return root
   }
+  const [grass, bush, dark] = colors[stage]
   const count = Math.ceil(w / 0.83),
     step = w / count
-  box(root, 0xb36032, 0, -1.36, 0, w - 0.12, 2.3, 2.45, 0.43)
+  const rock =
+    stage === 3
+      ? [0x549cd8, 0x71bbe5, 0x8ed8ff, 0x679de3]
+      : stage >= 5
+        ? [0x554495, 0x655ab9, 0x8776c9, 0x7762b4]
+        : [0xcd7035, 0xe98a43, 0xf29e4e, 0xc76934]
+  box(root, rock[0], 0, -1.36, 0, w - 0.12, 2.3, 2.45, 0.43)
   for (let i = 0; i < count; i++) {
     const x = (i + 0.5) * step - w / 2
     const depth = 1.3 + Math.sin(i * 9 + index) * 0.36 + Math.min(i, count - 1 - i) * 0.35
-    box(
-      root,
-      [0xcd7035, 0xe98a43, 0xf29e4e, 0xc76934][(i + index) % 4],
-      x,
-      -0.44 - depth * 0.5,
-      1.02,
-      step + 0.04,
-      depth,
-      0.88,
-      0.17,
-    )
-    box(root, 0x955039, x, -depth - 0.45, 0.6, step, 0.92, 1.15, 0.23)
+    box(root, rock[(i + index) % 4], x, -0.44 - depth * 0.5, 1.02, step + 0.04, depth, 0.88, 0.17)
+    box(root, stage === 3 || stage >= 5 ? dark : 0x955039, x, -depth - 0.45, 0.6, step, 0.92, 1.15, 0.23)
     ball(root, 0xffbf66, x + 0.18, -0.92 - (i % 3) * 0.35, 1.46, 0.074, 0.109, 0.045)
-    ball(root, 0x54b833, x, -0.36, 1.39, 0.54, 0.28 + 0.12 * Math.cos(i), 0.23)
+    ball(root, bush, x, -0.36, 1.39, 0.54, 0.28 + 0.12 * Math.cos(i), 0.23)
     if (i % 3 === 1) {
       for (let k = 0; k < 4; k++)
         ball(
           root,
-          0x25984c,
+          stage ? dark : 0x25984c,
           x + Math.sin(k * 3) * 0.14,
           -0.57 - k * 0.2,
           1.53,
@@ -238,20 +312,30 @@ function islandModel(scene, f, index) {
         ).rotation.z = k % 2 ? 0.66 : -0.66
     }
   }
-  box(root, 0x57b738, 0, -0.31, 0, w + 0.11, 0.5, 3, 0.19)
-  box(root, 0x9cdb32, 0, -0.12, 0, w + 0.12, 0.25, 3.04, 0.123)
+  box(root, bush, 0, -0.31, 0, w + 0.11, 0.5, 3, 0.19)
+  box(root, grass, 0, -0.12, 0, w + 0.12, 0.25, 3.04, 0.123)
   for (let i = 0; i < w; i++) {
     const x = -w / 2 + 0.28 + i
-    ball(root, i % 2 ? 0x63ab36 : 0x389a45, x, 0.02, -1.25, 0.55, 0.29 + (i % 3) * 0.09, 0.42)
+    ball(
+      root,
+      stage ? (i % 2 ? bush : dark) : i % 2 ? 0x63ab36 : 0x389a45,
+      x,
+      0.02,
+      -1.25,
+      0.55,
+      0.29 + (i % 3) * 0.09,
+      0.42,
+    )
     if (i % 3 === 0 && !(index === 0 && Math.abs(x) < 0.8) && !(index === 3 && x > 2))
       flower(root, x, 0.92, i % 2 ? 0xff6b98 : cream)
-    else ball(root, 0xc2e843, x, 0.008, 0.84, 0.21, 0.015, 0.085)
+    else ball(root, stage ? cream : 0xc2e843, x, 0.008, 0.84, 0.21, 0.015, 0.085)
   }
   if (index === 0) {
-    tree(root, 3.4, 0.91)
-    tree(root, -1.88, 1.16)
+    if (stage !== 6) tree(root, 3.4, 0.91, stage)
+    tree(root, stage === 6 ? 0 : -1.88, 1.16, stage)
   }
-  if ([1, 3, 5, 7, 9].includes(index)) tree(root, w * 0.24, index === 1 ? 0.79 : 0.93)
+  if (stage ? index > 0 && w < 10 && (stage !== 6 || index % 3 === 0) : [1, 3, 5, 7, 9].includes(index))
+    tree(root, stage ? -w * 0.12 : w * 0.24, index === 1 ? 0.79 : 0.93, stage)
   bake(root)
   return root
 }
@@ -273,11 +357,15 @@ function starGeo() {
     bevelThickness: 0.05,
   })
 }
-function lighthouse(scene, x) {
+function lighthouse(scene, x, final) {
   const tower = group(scene, x + 0.55, 1, -1.94)
   tower.scale.setScalar(0.83)
   cylinder(tower, cream, 0, 1.66, 0, 0.89, 1.27, 3.3, 20)
-  cylinder(tower, 0xe84638, 0, 2.39, 0, 0.99, 1.06, 0.69, 20)
+  if (final) {
+    rainbow.forEach((c, i) =>
+      cylinder(tower, c, 0, 2.81 - i * 0.25, 0, 0.947 + i * 0.029, 0.977 + i * 0.029, 0.26, 20),
+    )
+  } else cylinder(tower, 0xe84638, 0, 2.39, 0, 0.99, 1.06, 0.69, 20)
   cylinder(tower, 0x24527a, 0, 0.15, 0, 1.32, 1.38, 0.32)
   box(tower, 0x235174, 0, 0.6, 1.13, 0.8, 1.25, 0.21, 0.13)
   ball(tower, 0xffdf61, 0.22, 0.59, 1.24, 0.062)
@@ -301,14 +389,16 @@ function sign(scene, x, y) {
     box(g, cream, 0.236, 1.05 + 0.112 * i, 0.219, 0.43, 0.135, 0.05).rotation.z = -i * 0.71
   bake(g)
 }
-export function createWorld(game, level) {
+export function createWorld(game, level, stage, previous) {
   const canvas = game.querySelector('canvas')
-  const renderer = new T.WebGLRenderer({
-    canvas,
-    alpha: true,
-    antialias: true,
-    powerPreference: 'high-performance',
-  })
+  const renderer =
+    previous?.release() ??
+    new T.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: true,
+      powerPreference: 'high-performance',
+    })
   const scene = new T.Scene(),
     camera = new T.OrthographicCamera(-8, 8, 5, -5, 0.1, 80)
   const sun = new T.DirectionalLight(0xfff6d8, 2.05)
@@ -335,15 +425,34 @@ export function createWorld(game, level) {
     camera.bottom = -height / 2
     camera.updateProjectionMatrix()
   }
-  new ResizeObserver(resize).observe(game)
+  const observer = new ResizeObserver(resize)
+  observer.observe(game)
   resize()
   const animateRabbit = rabbit(scene)
-  const courses = level.platforms.map(([l, r, y, type], i) => islandModel(scene, { l, r, y, type }, i))
+  const courses = level.platforms.map(([l, r, y, type], i) => islandModel(scene, { l, r, y, type }, i, stage))
   sign(scene, 1.35, 0)
-  sign(scene, 49.15, 2.5)
+  if (stage === 0) sign(scene, 49.15, 2.5)
+  for (const { x, y } of level.dashes) {
+    const runway = group(scene, x - 1.3, y, 0)
+    box(runway, 0xff6712, 0, -0.23, 0.13, 2.7, 0.57, 3.03, 0.12)
+    for (const lane of [-0.81, 0, 0.81])
+      for (const side of [-1, 1]) {
+        box(runway, cream, lane + side * 0.01, 0.065, side * 0.36, 0.16, 0.03, 0.96, 0.01).rotation.y =
+          -side * 0.68
+        box(runway, cream, lane, -0.22 + side * 0.112, 1.66, 0.4, 0.1, 0.08).rotation.z = -side * 0.7
+      }
+    bake(runway)
+  }
+  const petals = []
+  if ([1, 3, 5].includes(stage)) {
+    for (let i = 0; i < 44; i++) {
+      const m = ball(scene, stage === 1 ? 0xffceda : cream, 0, 0, -4, 0.05, stage === 1 ? 0.105 : 0.05, 0.035)
+      petals.push(m)
+    }
+  }
   const shadow = ball(scene, 0x385e35, 0, 0, 0, 0.46, 0.02, 0.26)
   shadow.material = new T.MeshBasicMaterial({ transparent: true, opacity: 0.3, color: 0x26423b })
-  const lamp = lighthouse(scene, level.finish)
+  const lamp = lighthouse(scene, level.finish, stage === 6)
   const beacon = group(scene, level.finish + 0.55, 4.29, -1.94)
   for (let i = 0; i < 12; i++) {
     const ray = group(beacon)
@@ -407,22 +516,36 @@ export function createWorld(game, level) {
     camY += (targetY - camY) * (1 - Math.exp(-dt * 5))
     camera.position.set(camX + 1.1, camY + 4.8, 22)
     camera.lookAt(camX, camY, 0)
-    game.style.backgroundPosition = 15 + camX * 0.96 + '% 50%'
+    game.style.backgroundPosition = 15 + (camX * 71) / level.finish + '% 50%'
+    petals.forEach((m, i) => {
+      m.position.x = camX + span * (((i * 0.618 + t * 0.034) % 1) - 0.5)
+      m.position.y = camY + height * (0.5 - ((i * 0.291 + t * (stage === 5 ? 0.014 : 0.1)) % 1))
+      m.rotation.z = t * 2 + i
+      m.scale.x = 0.05 + 0.023 * Math.cos(i + t * 3)
+    })
     animateRabbit(p, t, dt)
     let ground = -100
     p.floors.forEach((f, i) => {
       const m = courses[i]
-      m.visible = f.r > camX - span * 0.56 && f.l < camX + span * 0.56
+      m.visible = !f.gone && f.r > camX - span * 0.56 && f.l < camX + span * 0.56
       m.position.x = (f.r + f.l) / 2
+      m.position.y = f.y
+      if (f.timer > 0) {
+        m.position.x += Math.sin(t * 46) * 0.064
+        m.rotation.z = Math.cos(t * 32) * 0.034
+      } else m.rotation.z = 0
+      if (f.gone) return
       if (f.l <= p.x && f.r >= p.x && f.y <= p.y + 0.03) ground = Math.max(ground, f.y)
     })
     shadow.position.set(p.x, ground + 0.034, 0)
     shadow.material.opacity = 0.31 / (1 + Math.max(0, p.y - ground) * 0.72)
     stars.forEach((s, i) => {
+      const [x, y] = starPosition(p, i)
+      s.position.x = x
       s.visible = !p.taken.has(i) && Math.abs(s.position.x - camX) < span * 0.55
       s.rotation.y = 0.64 * Math.sin(t * 3 + i * 0.44)
       s.rotation.z = 0.094 * Math.sin(t * 3 + i)
-      s.position.y = level.stars[i][1] + 0.097 * Math.sin(t * 3 + i)
+      s.position.y = y + 0.097 * Math.sin(t * 3 + i)
     })
     flags.forEach((f, i) => {
       f.rotation.y = 0.15 * Math.sin(t * 6)
@@ -446,5 +569,19 @@ export function createWorld(game, level) {
       }
     renderer.render(scene, camera)
   }
-  return { draw, burst }
+  // Reuse the WebGL context and shared primitives across the whole adventure.
+  function release() {
+    observer.disconnect()
+    const shared = new Set([...cache.values(), ...materials.values(), bakedMat])
+    scene.traverse((m) => {
+      if (!m.isMesh) return
+      for (const item of [m.geometry, m.material])
+        if (!shared.has(item)) {
+          item.dispose()
+          shared.add(item)
+        }
+    })
+    return renderer
+  }
+  return { draw, burst, release }
 }

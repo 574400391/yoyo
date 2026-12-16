@@ -1,10 +1,24 @@
-import { newRun, tick, DT, clamp, island } from './level.js'
-import { createWorld } from './world.js'
+import { newRun, tick, DT, clamp, starPosition } from './level.js?v=7'
+import { createWorld } from './world.js?v=7'
+import { stages } from './stages.js?v=7'
 const $ = (id) => document.getElementById(id)
 const game = $('game')
 const input = { jump: false, dash: false, axis: 0 }
 const keys = new Set()
-let hero = newRun(),
+const storageKey = 'yoyo.jump.progress.v1'
+let progress = {}
+try {
+  progress = JSON.parse(localStorage.getItem(storageKey)) || {}
+} catch {}
+const best = stages.map((level, i) =>
+  Number.isInteger(progress.best?.[i]) ? clamp(progress.best[i], 0, level.stars.length) : -1,
+)
+function requestedStage() {
+  const id = Number(location.hash.slice(1)) - 1
+  return stages[id] ? id : stages[progress.current] ? progress.current : 0
+}
+let current = requestedStage(),
+  hero = newRun(stages[current]),
   paused = false,
   elapsed = 0,
   stick,
@@ -29,7 +43,7 @@ $('turnNow').onclick = async () => {
 }
 let world
 try {
-  world = createWorld(game, island)
+  world = createWorld(game, hero.level, current)
 } catch (e) {
   $('turn').style.display = 'none'
   $('modal').hidden = false
@@ -72,7 +86,7 @@ function notify(msg, time = 2) {
 function event(type, i) {
   const p = hero
   if (type === 'star') {
-    const [x, y] = island.stars[i]
+    const [x, y] = starPosition(p, i)
     world.burst(x, y, 9, 0xffea43)
     tone(690 + (p.taken.size % 5) * 86)
   } else if (type === 'jump') {
@@ -85,16 +99,23 @@ function event(type, i) {
     tone(790, 0.2, 0.1)
     world.burst(p.x, p.y, 15, 0xff78a5)
   } else if (type === 'flag') {
-    notify('🚩  已点亮存档旗！', 1.35)
+    const runway = p.level.dashes.some((d) => d.x > p.x && d.x - p.x < 6)
+    notify(runway ? '🚩  先跳跃，再冲刺！' : '🚩  已点亮存档旗！', 1.35)
     tone(540)
     tone(820, 0.2, 0.14)
     world.burst(p.x, p.y + 1, 14, 0xffdc31)
+  } else if (type === 'crumble') {
+    const f = p.floors[i]
+    world.burst((f.l + f.r) / 2, f.y, 14, 0xffab55)
+    if (Math.abs(p.x - f.r) < 6) tone(185, 0.11)
   } else if (type === 'fall') {
     tone(142, 0.25)
   } else if (type === 'back') {
-    notify('再试一次吧！', 1.3)
+    notify(p.level.dashes.some((d) => d.x > p.x && d.x - p.x < 6) ? '跳到半空再按冲刺！' : '再试一次吧！', 1.3)
   } else if (type === 'win') {
     celebration = 1.35
+    best[current] = Math.max(best[current], p.taken.size)
+    save()
     for (const [j, f] of [523, 659, 784, 1046].entries()) tone(f, 0.37, 0.15 * j)
     world.burst(p.x, 4, 38, 0xffe641)
     clearInputs()
@@ -114,11 +135,18 @@ function pause(win = false) {
   paused = true
   $('modal').hidden = false
   $('badge').textContent = win ? '🏆' : '🐰'
-  document.querySelector('h1').textContent = win ? '灯塔亮啦！' : '休息一下'
+  document.querySelector('h1').textContent = win
+    ? best.every((n) => n >= 0) && current === stages.length - 1
+      ? '七座灯塔都亮啦！'
+      : '灯塔亮啦！'
+    : '休息一下'
   document.querySelector('article p').textContent = win
-    ? '收集了 ' + hero.taken.size + ' / ' + island.stars.length + ' 颗星星'
-    : '沿着星星向右跳，去点亮灯塔！'
+    ? hero.level.name + '　★ ' + hero.taken.size + ' / ' + hero.level.stars.length
+    : hero.level.hint
   $('resume').hidden = win
+  $('pick').hidden = false
+  $('next').hidden = !win || current === stages.length - 1
+  if (!$('next').hidden) $('next').textContent = '下一关 · ' + stages[current + 1].name + ' ›'
   $('restart').textContent = win ? '再玩一次' : '重新开始'
 }
 function resume() {
@@ -128,11 +156,66 @@ function resume() {
   $('modal').hidden = true
 }
 $('resume').onclick = resume
-$('restart').onclick = () => {
-  hero = newRun()
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({ current, best }))
+  } catch {}
+}
+function label() {
+  const level = hero.level
+  document.title = '飞兔大冒险 · ' + level.name
+  $('level').querySelector('b').textContent = String(current + 1).padStart(2, '0')
+  $('level').querySelector('span').textContent = level.name
+  game.dataset.stage = current + 1
+  document.querySelector('#stars small').textContent = '/ ' + level.stars.length
+  if (current) notify(level.hint, 3)
+}
+function start(i) {
+  if (i !== current) world = createWorld(game, stages[i], i, world)
+  current = i
+  hero = newRun(stages[i])
+  $('map').hidden = true
   celebration = toastTime = 0
   $('toast').style.opacity = 0
+  history.replaceState(null, '', '#' + (i + 1))
+  save()
+  label()
   resume()
+}
+$('next').onclick = () => start(current + 1)
+$('restart').onclick = () => start(current)
+window.addEventListener('hashchange', () => {
+  if (requestedStage() !== current) start(requestedStage())
+})
+$('level').onclick = $('pick').onclick = () => {
+  if (celebration > 0) return
+  clearInputs()
+  paused = true
+  $('map').hidden = false
+  $('total').textContent = '已点亮 ' + best.filter((n) => n >= 0).length + ' / ' + stages.length
+  $('routes').replaceChildren(
+    ...stages.map((level, i) => {
+      const button = document.createElement('button')
+      button.innerHTML =
+        '<b>0' +
+        (i + 1) +
+        '</b><span>' +
+        level.icon +
+        '</span>' +
+        level.name +
+        '<small>' +
+        (best[i] >= 0 ? '★ ' + best[i] + ' / ' + level.stars.length : '未通关') +
+        '</small>'
+      if (i === current) button.setAttribute('aria-current', 'true')
+      button.onclick = () => start(i)
+      return button
+    }),
+  )
+  $('closeMap').focus()
+}
+$('closeMap').onclick = () => {
+  $('map').hidden = true
+  if ($('modal').hidden) resume()
 }
 $('pause').onclick = () => {
   if (!hero.won) pause()
@@ -143,6 +226,10 @@ document.addEventListener('visibilitychange', () => {
 })
 narrow.addEventListener('change', clearInputs)
 window.addEventListener('keydown', (e) => {
+  if (!$('map').hidden) {
+    if (e.code === 'Escape') $('closeMap').click()
+    return
+  }
   if (e.code === 'Escape' && !hero.won) {
     if (paused) resume()
     else pause()
@@ -214,7 +301,7 @@ zone.onlostpointercapture =
       $('stick').removeAttribute('style')
       document.querySelector('#stick i').removeAttribute('style')
     }
-document.querySelector('#stars small').textContent = '/ ' + island.stars.length
+label()
 let last = performance.now(),
   lastCount = -1
 function frame(ms) {
@@ -240,7 +327,9 @@ function frame(ms) {
       lastCount = hero.taken.size
       document.querySelector('#stars strong').textContent = lastCount
     }
-    document.querySelector('#meter i').style.width = clamp((hero.x / island.finish) * 100, 0, 100) + '%'
+    document.querySelector('#meter i').style.width = clamp((hero.x / hero.level.finish) * 100, 0, 100) + '%'
+    const dashZone = hero.level.dashes.some((d) => hero.x > d.x - 5.5 && hero.x < d.x + 4)
+    game.classList.toggle('boost', dashZone && !hero.usedDash)
     $('dash').classList.toggle('cool', hero.cool > 0 || hero.usedDash)
     world.draw(hero, dt)
   }
