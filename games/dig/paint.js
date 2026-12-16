@@ -154,7 +154,7 @@ function toy(type, x, y, scale, dir, spin = 0, action = 0, tool) {
   space(x, y, scale)
   c.scale(dir, 1)
   const color = [yellow, red, green, blue][type]
-  const reach = tool || { x: 100, y: -44 }
+  const reach = tool || { x: type === 0 ? 148 : 96, y: -44 }
   const tracks = type === 0 || type === 2
   if (tracks) {
     box(-60, -32, 120, 31, 16, '#51657c', ink, 4)
@@ -168,15 +168,17 @@ function toy(type, x, y, scale, dir, spin = 0, action = 0, tool) {
     for (const j of [-45, -13, 46]) wheel(j, -18, 16, spin)
   }
   box(-64, -52, 130, 21, 7, color, ink)
+  box(-58, -49, 105, 5, 2, '#fff8')
   box(-60, -37, 121, 4, 2, '#0002')
   box(53, -48, 14, 10, 3, '#fff9ba', ink, 2)
   box(-67, -48, 11, 10, 3, '#ff6741', ink, 2)
   if (type === 1) {
     driver(39, -48, color)
-    space(13, -50, 1, action * 0.78)
+    space(-65, -50, 1, -action * 0.8)
+    c.translate(78, 0)
     path([-85, -47, 2, -47, 0, -3, -76, -3], '#ffbd26', ink, 4)
     for (let i = -65; i <= -15; i += 16) line(i, -36, i + 3, -13, '#e88c11', 6)
-    if (action < 0.65) {
+    if (action < 0.65 && reach.load !== 0) {
       for (let i = 0; i < 4; i++) prize(6, -71 + i * 19, -47, 0.63)
     }
     box(-90, -51, 98, 8, 3, '#ffdc45', ink)
@@ -189,17 +191,39 @@ function toy(type, x, y, scale, dir, spin = 0, action = 0, tool) {
       box(-52, -79, 10, 10, 3, '#ff6c24', ink, 2)
     }
     if (type === 0) {
-      const tx = reach.x,
-        ty = reach.y
-      const ex = 30 + (tx - 30) * 0.64,
-        ey = -122 + Math.min(66, (ty + 44) * 0.45)
-      beam(29, -48, ex, ey, 18, yellow)
-      beam(ex, ey, tx, ty, 12, yellow)
-      line(41, -50, ex + 6, ey + 17, '#cedbe8', 6)
-      line(40, -49, (41 + ex) / 2, (ey - 33) / 2, ink, 8)
-      space(tx, ty, 1, -action * 0.95)
-      path([-5, -5, 10, 0, 14, 16, 6, 27, -20, 28, -25, 22, -5, 12], '#7388a3', ink, 3.6)
-      line(-10, 21, 6, 18, '#a9c3d5', 4)
+      // Two rigid links. Solve the elbow on the upper side of the boom.
+      const dx = reach.x - 29,
+        dy = reach.y + 48
+      const a = 125,
+        b = 135,
+        d = Math.min(a + b - 0.1, Math.max(b - a + 0.1, Math.hypot(dx, dy)))
+      const baseAngle = Math.atan2(dy, dx)
+      const angle = baseAngle - Math.acos((d * d + a * a - b * b) / (2 * a * d))
+      const ex = 29 + a * Math.cos(angle),
+        ey = -48 + a * Math.sin(angle)
+      const tx = 29 + d * Math.cos(baseAngle),
+        ty = -48 + d * Math.sin(baseAngle)
+      beam(29, -48, ex, ey, 20, yellow)
+      beam(ex, ey, tx, ty, 15, yellow)
+      function hydraulic(x, y, x2, y2, offset) {
+        const theta = Math.atan2(y2 - y, x2 - x)
+        space(x, y, 1, theta)
+        const len = Math.hypot(x2 - x, y2 - y)
+        line(10, offset, len - 6, offset, ink, 7)
+        line(10, offset, len - 6, offset, '#d1e7ef', 4)
+        line(15, offset, len * 0.57, offset, ink, 10)
+        line(15, offset, len * 0.57, offset, '#e09216', 5)
+        line(len - 6, offset, len, 0, ink, 4)
+        line(10, offset, 5, 0, ink, 4)
+        c.restore()
+      }
+      hydraulic(29, -48, ex, ey, 16)
+      hydraulic(ex, ey, tx, ty, -12)
+      space(tx, ty, 1, action * 1.05)
+      path([-7, -8, 13, -5, 21, 11, 12, 30, -31, 30, -35, 24, -15, 19, -4, 7], '#435570', ink, 4)
+      path([-3, 1, 8, 0, 13, 11, 7, 21, -17, 24, -9, 18], '#9db5c9')
+      for (let j = -26; j < 1; j += 10) line(j, 26, j - 6, 32, ink, 4)
+      if (reach.loaded) prize(6, -17, 9, 0.79)
       c.restore()
       joint(29, -48)
       joint(ex, ey)
@@ -230,62 +254,6 @@ function toy(type, x, y, scale, dir, spin = 0, action = 0, tool) {
   c.restore()
 }
 
-function scenery(W, H, g) {
-  const sky = c.createLinearGradient(0, 0, 0, g)
-  sky.addColorStop(0, '#48bffe')
-  sky.addColorStop(1, '#dcfaff')
-  box(0, 0, W, g, 0, sky)
-  const sunX = 0.78 * W
-  oval(sunX, 90, 58, 58, '#fff9b72e')
-  oval(sunX, 90, 43, 43, '#fff9b749')
-  oval(sunX, 90, 31, 31, '#ffdf54', '#fff6ae', 5)
-  for (let i = 0; i < 5; i++) {
-    space(W * (i * 0.23 + 0.035), 85 + (i % 3) * 23, 0.85 - (i % 2) * 0.19)
-    oval(0, 0, 73, 15, '#fff')
-    oval(-24, -12, 26, 21, 'white')
-    oval(9, -18, 28, 29, 'white')
-    oval(39, -10, 21, 17, 'white')
-    c.restore()
-  }
-  for (let i = 0; i < 2; i++) {
-    for (let j = 0; j < 6; j++)
-      oval((j * 0.23 - i * 0.09) * W, g, 180, 75 + i * 21 + (j % 2) * 20, i ? '#84cbc4' : '#91d9ec')
-  }
-  // In the distance a crane is hoisting a beam.
-  space(W * 0.16, g - 23, 0.85)
-  line(0, 0, 0, -179, '#e69a48', 17)
-  for (let i = 0; i < 8; i++) path([-5, -15 - i * 19, 5, -25 - i * 19, -5, -34 - i * 19], null, '#ffd77a', 4)
-  path([-47, -143, 0, -182, 133, -143], null, '#a6704f', 3)
-  line(-46, -144, 135, -144, '#ffb629', 11)
-  box(-47, -146, 24, 26, 2, '#437d97')
-  box(0, -139, 25, 24, 2, '#ffbb27')
-  box(5, -134, 15, 14, 1, '#4083a7')
-  line(96, -140, 96, -92, '#487187', 2)
-  path([70, -75, 96, -92, 122, -75], null, '#487187', 2)
-  box(57, -76, 80, 10, 2, '#bc7954')
-  c.restore()
-  for (let i = 0; i < Math.ceil(W / 60); i++) {
-    const x = i * 60,
-      h = 44 + ((i * 47) % 79)
-    box(x, g - h, 58, h, 4, i % 3 ? '#68aab9' : '#69b7cb')
-    for (let k = 1; k < h / 23; k++)
-      for (let j = 0; j < 3; j++) box(x + 6 + j * 17, g - h + k * 19 - 10, 11, 13, 2, '#a8dde4')
-  }
-  for (let i = 0; i < W + 45; i += 41) {
-    const h = 27 + (i % 21)
-    oval(i, g - 29, 40, h, '#42a671')
-    oval(i - 9, g - 35, 25, h - 3, '#78c84b')
-    oval(i - 15, g - h - 25, 13, 6, '#ace455')
-  }
-  box(0, g - 29, W, 28, 0, '#bd8750')
-  for (let i = 0; i < W + 20; i += 72) box(i, g - 30, 10, 28, 2, '#936039')
-  box(0, g - 25, W, 12, 0, '#efbd6c')
-  box(0, g - 12, W, 20, 0, '#727c8a')
-  for (let i = 0; i < W; i += 72) box(i, g - 6, 36, 3, 1, '#faf3b9')
-  box(0, g + 6, W, 12, 0, '#ffb921')
-  for (let i = 0; i < W; i += 28) path([i, g + 6, i + 13, g + 6, i + 3, g + 18, i - 10, g + 18], ink)
-  box(0, g + 18, W, H - g, 0, '#522f38')
-}
 function surface(W, H, g) {
   const layers = ['#efb65e', '#e49648', '#b96138', '#8a4430']
   for (let i = 0; i < 4; i++) {

@@ -7,9 +7,9 @@
     <title>挖掘机大工地 · YoYo</title>
     <link rel="icon" href="../../assets/planet.svg" />
     <link rel="stylesheet" href="../play.css" />
-    <link rel="stylesheet" href="site.css" />
-    <script defer src="paint.js"></script>
-    <script defer src="game.js"></script>
+    <link rel="stylesheet" href="site.css?v=3" />
+    <script defer src="paint.js?v=3"></script>
+    <script defer src="game.js?v=3"></script>
   </head>
   <body>
     <main>
@@ -34,8 +34,9 @@
         <canvas id="world" aria-label="点击或拖动泥土挖宝，点击车辆切换。方向键移动，空格操作。"></canvas>
         <div id="stats">
           <span title="发现的宝物"><canvas id="gem" width="64" height="64"></canvas><b id="found">0</b></span>
-          <span title="收集的泥土"><canvas id="dirt" width="64" height="64"></canvas><b id="soil">0</b></span>
+          <span title="自卸车载土量"><canvas id="dirt" width="64" height="64"></canvas><b id="soil">0</b></span>
         </div>
+        <div id="collection" aria-label="地下发现"></div>
         <div id="hint" aria-live="polite"></div>
       </section>
       <section class="panel">

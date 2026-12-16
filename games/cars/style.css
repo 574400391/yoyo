@@ -333,3 +333,218 @@ body:not(.testing) .drive,
     bottom: 6px;
   }
 }
+
+@font-face {
+  font-family: toy;
+  src: url(../../assets/fonts/rounded.woff2);
+  font-weight: 800;
+}
+body {
+  font-family: toy, 'Microsoft YaHei', sans-serif;
+  font-weight: 800;
+  background: linear-gradient(#fff9ea, #e1f4ff) fixed;
+}
+main {
+  width: min(96%, 1160px, 152vh);
+}
+section {
+  border: 5px solid #fff;
+  box-shadow:
+    0 5px #bbd4e6,
+    0 10px 20px #21406916;
+}
+#scene {
+  touch-action: none;
+  cursor: grab;
+  height: clamp(260px, calc(100svh - 375px), 560px);
+}
+#tip {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  top: 10px;
+  background: #102f57df;
+  color: white;
+  padding: 7px 16px;
+  border-radius: 25px;
+  font-size: 16px;
+  pointer-events: none;
+}
+.testing #tip {
+  top: 54px;
+}
+#tip:empty {
+  display: none;
+}
+#hud {
+  background: #fffc;
+  border-radius: 22px;
+  padding: 6px 12px;
+  box-sizing: border-box;
+}
+#courses {
+  display: flex;
+  gap: 7px;
+  margin-top: 16px;
+}
+#courses button {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 1px;
+  font-size: 16px;
+}
+#courses button[aria-pressed='true'] {
+  background: #ffce32;
+  color: #663715;
+  box-shadow: 0 4px #f39e26;
+}
+#parts button,
+.row button {
+  touch-action: none;
+}
+#parts button {
+  cursor: grab;
+}
+#parts button canvas {
+  pointer-events: none;
+}
+#pedals button.held {
+  transform: translateY(4px);
+  filter: brightness(0.86);
+}
+.testing #scene {
+  height: clamp(270px, calc(100svh - 264px), 630px);
+}
+@media (max-width: 700px) {
+  main {
+    width: 96%;
+  }
+  #scene {
+    height: clamp(205px, calc(100svh - 356px), 380px);
+  }
+  #tip {
+    font-size: 13px;
+    padding: 5px 10px;
+    top: 7px;
+  }
+  #courses button {
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    padding: 7px 0;
+    line-height: 1.5;
+  }
+  #courses {
+    gap: 5px;
+  }
+  #hud {
+    font-size: 13px;
+    gap: 4px;
+    padding: 5px 7px;
+  }
+  .testing #tip {
+    top: 43px;
+  }
+  .testing #scene {
+    max-height: 110vw;
+  }
+  #pedals button {
+    font-size: 17px;
+  }
+  #parts button {
+    font-size: 13px;
+  }
+  nav button {
+    font-size: 14px;
+  }
+  #paints button {
+    width: 28px;
+    height: 28px;
+  }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  main {
+    width: 97%;
+  }
+  .testing #scene {
+    height: calc(100svh - 184px);
+    min-height: 154px;
+  }
+  #courses {
+    margin-top: 9px;
+  }
+  #courses button {
+    padding: 7px 2px;
+    font-size: 13px;
+  }
+  #pedals {
+    margin-top: 10px;
+  }
+  #pedals button {
+    padding: 11px;
+  }
+  #scene {
+    height: 51svh;
+    min-height: 165px;
+  }
+  body:not(.testing) main {
+    display: grid;
+    grid-template-columns: 57% 41%;
+    column-gap: 2%;
+  }
+  header {
+    grid-column: 1/-1;
+  }
+  body:not(.testing) #scene {
+    height: calc(100svh - 88px);
+  }
+  nav {
+    margin: 0 0 10px;
+  }
+  nav button {
+    padding: 10px 0;
+    font-size: 13px;
+  }
+  #parts {
+    gap: 6px;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #parts canvas {
+    height: 36px;
+  }
+  #parts button {
+    font-size: 12px;
+    padding: 3px;
+  }
+  .row {
+    margin-top: 12px;
+  }
+  .counter {
+    gap: 3px;
+  }
+  .counter b {
+    min-width: 3em;
+    font-size: 12px;
+  }
+  .counter button,
+  #go {
+    padding: 10px 6px;
+    font-size: 14px;
+  }
+}
+
+#go {
+  white-space: nowrap;
+}
+@media (max-width: 360px) {
+  #go {
+    padding: 15px 7px;
+    font-size: 16px;
+  }
+}
+@media (min-width: 900px) {
+  #scene {
+    height: clamp(250px, calc(100svh - 390px), 560px);
+  }
+}

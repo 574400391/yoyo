@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>超级造车厂 · YoYo</title>
     <link rel="icon" href="../../assets/planet.svg" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=3" />
   </head>
   <body>
     <main>
@@ -20,6 +20,7 @@
       </header>
       <section>
         <canvas id="scene" aria-label="我的汽车"></canvas>
+        <div id="tip" role="status"></div>
         <div id="paints" class="build"></div>
         <div class="drive" id="hud">
           <b id="level"></b><progress max="6600" value="0"></progress><b id="score"></b>
@@ -38,13 +39,14 @@
           <button id="go" class="green">开始试车 ▶</button>
         </div>
       </div>
+      <div class="drive" id="courses"></div>
       <div class="drive row" id="pedals">
-        <button id="brake">✋ 刹车</button>
+        <button id="brake">◀ 倒车</button>
         <button id="jump">⬆ 跳跃</button>
-        <button id="gas" class="green">⚡ 加速</button>
+        <button id="gas" class="green">油门 ▶</button>
       </div>
     </main>
-    <script src="draw.js"></script>
-    <script src="game.js"></script>
+    <script src="draw.js?v=3"></script>
+    <script src="game.js?v=3"></script>
   </body>
 </html>

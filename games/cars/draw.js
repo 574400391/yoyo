@@ -71,6 +71,10 @@ function wheel(type, a) {
   oval(0, 0, r * 0.59, r * 0.59, type === 3 ? '#6bea89' : white, ink, 4)
   oval(0, 0, r * 0.33, r * 0.33, yellow, ink, 3)
   oval(-2, -2, 3, 3, white)
+  for (let i = 0; i < 5; i++) {
+    ctx.rotate(tau / 5)
+    oval(0, -r * 0.46, 2.3, 2.3, ink)
+  }
   pop()
 }
 function part(k, a = 0) {
@@ -152,18 +156,19 @@ function chassis(c) {
     for (let i = -3; i <= 3; i++) oval(i * 40, 23, 16, 16, steel, ink)
     for (let i = -7; i <= 7; i++) rect(i * 18 - 5, 43, 12, 7, 2, ink)
   }
+  const bodyPaint = ctx.createLinearGradient(0, -116, 0, 12)
+  bodyPaint.addColorStop(0, 'white')
+  bodyPaint.addColorStop(0.12, c.color)
+  bodyPaint.addColorStop(0.85, c.color)
+  bodyPaint.addColorStop(1, '#62263b')
   move(c.body === 1 ? 51 : 17, 0)
-  path('M-111 -39L-78 -101Q-71 -116 -48 -116H29Q47 -115 54 -99L90 -39Z', c.color, ink, 6)
+  path('M-111 -39L-78 -101Q-71 -116 -48 -116H29Q47 -115 54 -99L90 -39Z', bodyPaint, ink, 6)
   path('M-87 -49L-62 -96Q-58 -102 -48 -102H28Q34 -102 41 -92L64 -49Z', '#a9edff', ink, 4)
   path('M-59 -55L-31 -96H-13L-40 -55Z', white)
   path('M-14 -101V-52', null, ink, 6)
-  if (c.eyes) {
-    move(21, -75, 0, 0.9)
-    part('eyes')
-    pop()
-  }
+
   pop()
-  rect(-w, -48, 2 * w, 60, 20, c.color, ink, 6)
+  rect(-w, -48, 2 * w, 60, 20, bodyPaint, ink, 6)
   rect(-w + 10, -40, 2 * w - 20, 8, 4, '#ffffff66')
   rect(-w + 4, -5, 2 * w - 8, 14, 8, '#0002')
   rect(-w - 8, -8, 2 * w + 16, 18, 8, steel, ink, 5)
@@ -173,162 +178,127 @@ function chassis(c) {
   }
   if (c.body === 2) rect(-w + 4, -74, 72, 28, 6, c.color, ink)
   if (c.body === 3) for (let j = 0; j < 3; j++) rect(-w + 5 + j * 31, -65, 26, 16, 4, c.color, ink)
-  if (c.sticker) {
-    move(0, -21, 0, 0.76)
-    part('sticker')
-    pop()
-  }
+
   rect(-w + 3, -36, 14, 24, 7, red, ink, 3)
   path('M85 -29Q97 -13 110 -29', null, ink, 4)
 }
-function vehicle(c, spin = 0, a = 0) {
-  let w = lengthOf(c)
-  function draw(k, x, y, s = 1, rot = 0) {
-    if (c[k]) {
-      move(x, y, rot, s)
-      part(k, a)
-      pop()
-    }
-  }
-  draw('flag', -w + 13, c.body === 1 ? -128 : -82)
-  for (let i = 0; i < c.balloon; i++) {
-    const x = (i - (c.balloon - 1) / 2) * 52
-    draw('balloon', x - 30, -177, 1, 0.08 * Math.sin(t * 2 + i))
-  }
-  draw('crane', w - 19, -91, 1.55)
-  chassis(c)
-  draw('motor', -w + 46, c.body === 1 ? -116 : -68)
-  draw('jet', -w - 5, -23)
-  draw('light', w - 5, -26, 0.76)
-  draw('wing', -33, -49, 1.55)
-  for (let i = 0; i < c.prop; i++) {
-    const x = (i - (c.prop - 1) / 2) * 95
-    rect(x - 5, -137, 10, 93, 4, steel, ink, 3)
-    draw('prop', x, -144)
-  }
-  draw('scoop', w + 49, 14, 1.4, a ? -0.2 * Math.sin(t * 4) : 0)
-  for (let i = 0; i < c.n; i++) {
-    const x = c.n === 1 ? 0 : ((i / (c.n - 1)) * 2 - 1) * (w - 37)
-    const y = (c.body === 2 ? 16 : 5) + (c.wheel === 3 ? 19 + Math.cos(t * 5 + i) * 4 : 0)
-    if (c.wheel === 3) {
-      move(x, y)
-      path('M0 -8L-10 -24L10 -32L-10 -40L10 -48L-6 -54', null, ink, 7)
-      path('M0 -8L-10 -24L10 -32L-10 -40L10 -48L-6 -54', null, '#89ef77', 3)
-      pop()
-    }
-    move(x, y)
-    wheel(c.wheel, spin)
-    pop()
-  }
-  for (let i = 0; i < c.float; i++) draw('float', (i - (c.float - 1) / 2) * 137, 38, 1.38)
-}
+
+const garage = new Image(),
+  hills = new Image()
+garage.src = 'garage.webp'
+hills.src = 'hills.webp'
 function landscape(scroll) {
-  const sky = ctx.createLinearGradient(0, 0, 0, H * 0.76)
-  sky.addColorStop(0, '#6acaff')
-  sky.addColorStop(1, '#d5faff')
-  rect(0, 0, W, H, 0, sky)
-  const sun = W * 0.73
-  oval(sun, 93, 52, 52, '#fff8b5')
-  oval(sun, 93, 42, 42, '#ffdc58')
-  for (let i = -1; i < W / 310 + 2; i++) {
-    let x = i * 310 - ((scroll * 0.06) % 310),
-      y = 61 + ((i + 100 + Math.trunc((scroll * 0.06) / 310)) % 2) * 57
-    oval(x, y, 62, 16, white)
-    oval(x - 19, y - 9, 27, 25, white)
-    oval(x + 16, y - 16, 31, 32, white)
-  }
-  for (let i = -1; i < W / 225 + 3; i++) {
-    let x = i * 225 - ((scroll * 0.15) % 225),
-      j = i + Math.trunc((scroll * 0.15) / 225)
-    oval(x, 397, 195, 160 + 58 * Math.sin(j * 10), j % 2 ? '#86d1e4' : '#7ec5dc')
-    oval(x, 431, 230, 140 + 27 * Math.cos(j * 5), '#77ceaf')
-  }
-  for (let i = -1; i < W / 116 + 2; i++) {
-    let x = i * 116 - ((scroll * 0.31) % 116),
-      y = 321 + 30 * Math.sin((i + Math.trunc((scroll * 0.31) / 116)) * 2.6)
-    rect(x - 5, y, 10, 76, 4, '#8c8368')
-    oval(x, y, 28, 42, '#46b693')
-    oval(x - 5, y - 9, 24, 29, '#70db97')
-    oval(x, 404, 127, 50, '#5bc881')
-  }
+  if (hills.naturalWidth) {
+    const w = Math.max(W * 1.2, H * 2.4)
+    ctx.drawImage(hills, -(w - W) * (0.5 + 0.5 * Math.sin(scroll * 0.00048 - 1.6)), 0, w, H)
+  } else rect(0, 0, W, H, 0, '#87d8ff')
 }
-function pillar(x) {
-  move(x, 0)
-  rect(-80, 0, 160, H, 0, '#5677a0', ink)
-  rect(-34, 0, 80, H, 0, '#6f98be', ink)
-  for (let i = 0; i < 6; i++) {
-    rect(-27, 18 + i * 61, 65, 54, 5, '#52759b')
-    oval(54, 36 + i * 61, 5, 5, '#ace4ff', ink, 2)
-  }
-  rect(-88, H * 0.57, 176, 94, 7, '#ffc82f', ink)
-  for (let i = 0; i < 4; i++) {
-    move(i * 42 - 83, H * 0.57 + 48, 0.35)
-    rect(0, -45, 22, 90, 0, '#243451')
-    pop()
-  }
-  pop()
+function axle(car, i) {
+  const width = lengthOf(car) - 30
+  return car.n === 1 ? 0 : ((i * 2) / (car.n - 1) - 1) * width
 }
-function workshop(c) {
-  landscape(0)
-  const base = H * 0.755
-  const width = Math.min(W * 0.82, 825),
-    edge = (W - width) / 2
-  rect(0, 0, W, H, 0, '#293c5712')
-  for (let side of [0, 1]) {
-    move(side ? W : 0, 0)
-    if (side) ctx.scale(-1, 1)
-    rect(0, 0, edge, base, 0, '#427290')
-    for (let i = 0; i < 19; i++) rect(0, i * 21, edge, 4, 0, '#2f5672')
-    pillar(edge - 76)
-    if (edge > 116) {
-      rect(0, base - 120, edge - 50, 122, 6, '#d85c39', ink)
-      for (let i = 0; i < 3; i++) {
-        rect(4, base - 105 + i * 34, edge - 62, 28, 5, '#ff8748', ink, 3)
-        rect((edge - 60) / 2 - 15, base - 100 + i * 34, 30, 6, 3, white)
-      }
-      for (let i = 0; i < 2; i++) {
-        move(30 + i * 46, base - 169, 0, 0.8)
-        rect(-20, -25, 40, 70, 8, i ? yellow : blue, ink)
-        rect(-12, -37, 24, 12, 3, steel, ink)
-        star(0, 8, 12)
-        pop()
-      }
-    }
-    pop()
-  }
-  rect(0, 0, W, 44, 0, '#3b5b81', ink)
-  rect(0, 7, W, 7, 0, '#779dc4')
-  for (let x = W / 2 - 720; x < W + 120; x += 180) {
-    rect(x - 55, 25, 110, 18, 8, '#fffbc4', '#142c52')
-    rect(x - 48, 27, 96, 12, 6, white)
-  }
-  rect(0, base - 30, W, H - base + 30, 0, '#738eb1', ink)
-  for (let x = W / 2 - 1250; x < W + 300; x += 125) {
-    ctx.beginPath()
-    ctx.moveTo(x, base - 28)
-    ctx.lineTo(x + (x - W / 2) * 0.4, H)
-    paint(null, '#56759b', 3)
-  }
-  const lift = Math.min(W * 0.87, 628)
-  move(W / 2, base)
-  rect(-lift / 2 + 18, 0, lift - 36, 42, 10, '#23446a', ink, 4)
-  rect(-lift / 2, -8, lift, 33, 10, '#ffb52d', ink, 5)
-  rect(-lift / 2 + 8, -5, lift - 16, 7, 4, '#ffeb7e')
-  for (let x of [-lift / 2 + 23, lift / 2 - 23]) {
-    oval(x, 10, 6, 6, steel, ink, 2)
-  }
-  const s = Math.min(
-    1.28,
-    (W * 0.9) / (2 * lengthOf(c) + 167),
-    (base - 63) / (clearance(c) + (c.balloon ? 225 : 176)),
+function wheelScale(car) {
+  if (car.n === 1) return 1
+  const spacing = axle(car, 1) - axle(car, 0)
+  return Math.min(1, spacing / (2 * radius(car) + 7))
+}
+function clearance(car) {
+  return Math.max(
+    car.body === 2 ? 51 : 0,
+    car.float ? 45 : 0,
+    (radius(car) + 2) * wheelScale(car) + 8 + (car.wheel === 3 ? 20 : 0),
   )
-  oval(0, -10, s * lengthOf(c) * 1.25, 11, '#0b2c5566')
-  move(c.scoop ? -27 * s : 0, -12 - clearance(c) * s, 0, s)
-  vehicle(c)
-  pop()
-  pop()
 }
-function clearance(c) {
-  const r = radius(c) + (c.body === 2 ? 16 : 5) + (c.wheel === 3 ? 19 : 0)
-  return Math.max(c.body === 2 ? 50 : 0, c.float ? 54 : 0, r)
+// Locations are relative to the chassis. A saved coordinate follows the car on every course.
+function mounts(car) {
+  const w = lengthOf(car),
+    list = []
+  function add(k, x, y, s = 1, i = 0) {
+    if (!car[k]) return
+    const id = k + i,
+      offset = car.locations?.[id]
+    if (offset) {
+      x = offset.x * w
+      y = offset.y
+    }
+    list.push({ k, id, x, y, s, i })
+  }
+  add('flag', -w + 16, car.body === 1 ? -133 : -88)
+  add('crane', w - 16, -92, 1.52)
+  add('motor', -w + 48, car.body === 1 ? -116 : -70)
+  add('jet', -w, -22, 1.16)
+  add('light', w - 7, -25, 0.88)
+  add('sticker', 0, -23, 0.8)
+  add('wing', -36, -48, 1.45)
+  add('eyes', car.body === 1 ? 72 : 38, -76, 0.99)
+  for (let i = 0; i < car.prop; i++) add('prop', (i - (car.prop - 1) / 2) * 96, -147, 1, i)
+  for (let i = 0; i < car.balloon; i++)
+    add('balloon', (i - (car.balloon - 1) / 2) * 55 - 8, car.prop ? -206 : -175, 1, i)
+  add('scoop', w + 43, 7, 1.34)
+  for (let i = 0; i < car.float; i++) add('float', (i - (car.float - 1) / 2) * 138, 32, 1.36, i)
+  return list
+}
+function vehicle(car, spin = 0, a = 0) {
+  const list = mounts(car)
+  for (const m of list) {
+    if (m.y < -118) {
+      path(`M${m.x} ${m.y}L${m.x * 0.75} -49`, null, ink, m.k === 'prop' ? 9 : 3)
+      if (m.k === 'prop') path(`M${m.x} ${m.y}L${m.x * 0.75} -49`, null, steel, 4)
+    }
+  }
+  chassis(car)
+  for (const { k, id, x, y, s } of list) {
+    if (!testing && drag?.id === id && drag.moved) continue
+    move(x, y, k === 'scoop' && a ? -0.22 * Math.sin(t * 4) : k === 'balloon' ? Math.sin(t * 2) * 0.06 : 0, s)
+    part(k, k === 'prop' ? t * 3 : a)
+    pop()
+  }
+  for (let i = 0; i < car.n; i++) {
+    const x = axle(car, i),
+      s = wheelScale(car)
+    const y = clearance(car) - (radius(car) + 2) * s
+    if (car.wheel === 3) {
+      move(x, y)
+      path('M0 -8L-10 -22L10 -29L-10 -36L10 -43L-6 -50', null, ink, 7)
+      path('M0 -8L-10 -22L10 -29L-10 -36L10 -43L-6 -50', null, '#89ef77', 3)
+      pop()
+    }
+    move(x, y, 0, s)
+    wheel(car.wheel, spin)
+    pop()
+  }
+}
+let view
+function workshop(car) {
+  if (garage.naturalWidth) ctx.drawImage(garage, 0, 0, W, H)
+  else rect(0, 0, W, H, 0, '#bdeafe')
+  const floor = H * 0.78,
+    w = lengthOf(car)
+  const s = Math.min(
+    1.57,
+    (W * 0.91) / (2 * w + 112),
+    (floor - 68) / (clearance(car) + (car.balloon ? 250 : 178)),
+  )
+  const x = W / 2 - (car.scoop ? 35 * s : 0),
+    y = floor - clearance(car) * s
+  view = { x, y, s }
+  const wide = Math.min(W * 0.91, (w + 68) * s * 2)
+  rect(W / 2 - wide / 2, floor - 1, wide, 22, 10, '#234365', ink)
+  rect(W / 2 - wide / 2, floor - 2, wide, 12, 6, yellow, ink, 3)
+  oval(x, floor, w * s * 1.04, 10, '#15293f66')
+  move(x, y, 0, s)
+  vehicle(car)
+  if (drag?.moved) {
+    const a = localPoint(drag.x, drag.y)
+    const ok = inside(a)
+    ctx.setLineDash([10, 7])
+    rect(-w - 28, -154, 2 * w + 56, 209, 30, '#ffffff28', ok ? '#00ca7b' : '#fff', 4)
+    ctx.setLineDash([])
+    move(a.x, a.y)
+    if (drag.k === 'wheel') wheel(drag.i, 0)
+    else if (drag.k === 'body') chassis({ ...car, body: drag.i })
+    else part(drag.k)
+    pop()
+  }
+  pop()
 }

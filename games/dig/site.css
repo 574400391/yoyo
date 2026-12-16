@@ -278,3 +278,54 @@ dialog::backdrop {
     line-height: 18px;
   }
 }
+
+#collection {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #431f22bc;
+  display: flex;
+  gap: 6px;
+  border-radius: 28px;
+  padding: 5px 12px;
+  pointer-events: none;
+}
+#collection canvas {
+  width: clamp(30px, 4vw, 44px);
+  height: auto;
+  background: #fff2;
+  border-radius: 50%;
+  filter: grayscale(1);
+  opacity: 0.57;
+}
+#collection .seen {
+  filter: none;
+  background: #fff4d1;
+  opacity: 1;
+  box-shadow: 0 0 0 2px #ffbb23;
+}
+#hint {
+  max-width: 56%;
+  text-align: center;
+}
+#world {
+  background: #82d2ff;
+}
+@media (max-width: 760px) {
+  #world {
+    height: clamp(285px, min(100svh - 265px, 134vw), 730px);
+  }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  #world {
+    height: calc(100svh - 64px);
+  }
+  #collection {
+    bottom: 4px;
+    padding: 3px 8px;
+  }
+  #collection canvas {
+    width: 24px;
+  }
+}
